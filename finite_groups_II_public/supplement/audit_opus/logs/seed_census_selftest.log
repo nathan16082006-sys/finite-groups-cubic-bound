@@ -1,0 +1,4 @@
+selftest s=8 : 19759 cubiques, 13114 avec racine, 0 desaccord(s)
+selftest s=10 : 19939 cubiques, 13286 avec racine, 0 desaccord(s)
+selftest s=12 : 19988 cubiques, 13322 avec racine, 0 desaccord(s)
+selftest s=14 : 19996 cubiques, 13350 avec racine, 0 desaccord(s)

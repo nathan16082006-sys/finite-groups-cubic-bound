@@ -1,0 +1,63 @@
+s=6 module=67 : |A|=14 ; graines (ensembles contenant 1) = 0 ; classes (echelle x Frobenius) = 0
+s=8 module=285 : |A|=72 ; graines (ensembles contenant 1) = 0 ; classes (echelle x Frobenius) = 0
+s=10 module=1033 : |A|=242 ; graines (ensembles contenant 1) = 0 ; classes (echelle x Frobenius) = 0
+s=12 module=4179 : |A|=1036 ; graines (ensembles contenant 1) = 0 ; classes (echelle x Frobenius) = 0
+classe 1 : Lambda = {1,4865,5100,6331,13751}
+classe 2 : Lambda = {1,786,7486,7490,16076}
+s=14 module=16427 : |A|=4118 ; graines (ensembles contenant 1) = 140 ; classes (echelle x Frobenius) = 2
+classe 1 : Lambda = {1,2304,7176,51786,55951}
+classe 2 : Lambda = {1,2304,3337,12744,40272}
+classe 3 : Lambda = {1,2304,2878,3805,63284}
+classe 4 : Lambda = {1,2304,20070,52955,62470}
+classe 5 : Lambda = {1,3072,14131,26348,45115}
+classe 6 : Lambda = {1,3072,19279,39533,57538}
+classe 7 : Lambda = {1,3072,58975,61450,62764}
+classe 8 : Lambda = {1,3328,22729,24593,25637}
+classe 9 : Lambda = {1,6144,39801,57585,59070}
+classe 10 : Lambda = {1,6144,24013,26240,45569}
+classe 11 : Lambda = {1,6144,13294,23577,61767}
+classe 12 : Lambda = {1,6656,13746,29802,29988}
+classe 13 : Lambda = {1,7936,9995,39072,57054}
+classe 14 : Lambda = {1,8448,40393,51342,55591}
+classe 15 : Lambda = {1,8448,29915,45498,62423}
+classe 16 : Lambda = {1,8960,14233,45521,51777}
+classe 17 : Lambda = {1,8960,9975,13009,45521}
+classe 18 : Lambda = {1,9216,9537,25682,41354}
+classe 19 : Lambda = {1,9216,28834,36118,46292}
+classe 20 : Lambda = {1,9216,12526,18737,35755}
+classe 21 : Lambda = {1,12800,39088,39933,61524}
+classe 22 : Lambda = {1,13568,29514,55296,63134}
+classe 23 : Lambda = {1,18432,36217,39978,57402}
+classe 24 : Lambda = {1,19712,23817,23863,35674}
+classe 25 : Lambda = {1,19968,47011,51361,57847}
+classe 26 : Lambda = {1,22528,40909,45867,59028}
+classe 27 : Lambda = {1,24320,52008,55470,63300}
+classe 28 : Lambda = {1,24320,35784,52243,56687}
+classe 29 : Lambda = {1,25088,29622,36302,63395}
+classe 30 : Lambda = {1,29952,36703,55652,56156}
+classe 31 : Lambda = {1,35328,52841,53025,63143}
+classe 32 : Lambda = {1,38912,39471,41605,52298}
+classe 33 : Lambda = {1,41984,42264,58137,62561}
+classe 34 : Lambda = {1,6657,13294,20446,28930}
+classe 35 : Lambda = {1,6913,39179,58308,61904}
+classe 36 : Lambda = {1,6913,10039,30247,52619}
+classe 37 : Lambda = {1,9729,52734,62115,62356}
+classe 38 : Lambda = {1,13569,25625,56433,61537}
+classe 39 : Lambda = {1,13825,14233,19180,39619}
+classe 40 : Lambda = {1,23041,23770,42609,61849}
+classe 41 : Lambda = {1,23297,28985,36697,36836}
+classe 42 : Lambda = {1,25601,35603,40908,63462}
+classe 43 : Lambda = {1,25601,39633,57501,62925}
+classe 44 : Lambda = {1,41473,51260,56249,58591}
+classe 45 : Lambda = {1,7938,20087,25195,25536}
+classe 46 : Lambda = {1,8194,18937,19496,57136}
+classe 47 : Lambda = {1,8962,13189,20285,42364}
+classe 48 : Lambda = {1,8962,35758,39756,63300}
+classe 49 : Lambda = {1,8962,19688,40181,57821}
+classe 50 : Lambda = {1,9986,30314,39307,40206}
+graine donnee PRESENTE dans le recensement
+s=16 module=65581 : |A|=16272 ; graines (ensembles contenant 1) = 6640 ; classes (echelle x Frobenius) = 86
+
+real	9m45.868s
+user	36m17.058s
+sys	0m0.657s

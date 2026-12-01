@@ -1,0 +1,283 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amssymb,booktabs,hyperref}
+\setlength{\emergencystretch}{2em}
+\hypersetup{colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}\newtheorem{remark}[theorem]{Remark}
+\newcommand{\F}{\mathbb F}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\LMPFS}{\mathrm{LMPFS}}
+\title[Locally maximal product-free sets: the cubic exponent]{Locally maximal product-free sets in finite groups II:\\ sharpness of the cubic exponent by field extension}
+\author[AI research supervised by N. Bellavia]{AI-generated research under the supervision of Nathan Bellavia}
+\thanks{Research Preview --- not peer reviewed. 1 December 2026. Text: CC BY 4.0, to the extent rights are held; third-party rights are reserved. Research, mathematical proofs, computations and formalisation were carried out by AI systems under the supervision of Nathan Bellavia. See Section~\ref{sec:status} for contributions and the exact scope of the Lean certification.}
+\date{1 December 2026 --- Research Preview (not peer reviewed)}
+\subjclass[2020]{20D60, 05E16, 51E22, 94B05, 12E20}
+\keywords{Locally maximal product-free set, complete cap, finite field, cubic bound, covering code}
+\begin{document}
+\begin{abstract}
+For $s\in\{14,16\}$ and every positive integer $d$ coprime to $6$, put $q=2^{sd}$. We construct a finite group of order $q^3$, nilpotency class two and exponent four, with a central locally maximal product-free set of cardinality $5(q-1)$, where equal factors are allowed. The construction uses a complete binary projective cap formed by five scaled cubic graphs. An odd reciprocal dependence guarantees horizontal coverage by pairs from individual graphs; irreducible cubic polynomials and cubic residue classes control the remaining conditions under field extension. Three explicit seeds (two over $\F_{2^{14}}$ and one over $\F_{2^{16}}$) have been checked by exact computations, including independent GAP, PARI/GP and C implementations; the proof thereafter is uniform. The three seeds, the infinite-family existence statements and the sharpness of the cubic exponent have now been formalised in Lean 4. The central lift and square law are formalised; exact nilpotency class and exponent are additional written-proof conclusions, not explicit conjuncts of the certified family statements. Consequently, $\limsup_{k\to\infty}N(k)/k^3\ge 1/125$, where $N(k)$ denotes the maximum group order admitting such a set. Combined with the formalised universal cubic upper bound of the companion manuscript, this gives $1/125\le\limsup N(k)/k^3\le9$ and establishes sharpness of the exponent, not a two-sided estimate for every $k$ or optimality of the constant. We also obtain binary quasi-perfect codes with a prescribed double-error-correcting BCH block. Historical priority remains undetermined.
+\end{abstract}
+\maketitle
+
+\section{Introduction and main theorem}
+Let $G$ be a finite group with identity $1_G$. A nonempty set $S\subseteq G$ is \emph{product-free} if $S\cap SS=\varnothing$, including products of equal factors. It is \emph{locally maximal} if no strictly larger product-free set contains it (LMPFS). For $k\ge1$, let $N(k)$ be the supremum of the orders of finite groups admitting an LMPFS of size $k$. The set of orders is nonempty: the nonidentity coset of the subgroup of order $k$ in the cyclic group of order $2k$ is such a set. The upper bound recalled in Section~\ref{sec:upper} makes the supremum a maximum.
+
+The minimum size of an inclusion-maximal product-free set is a different question from the maximum cardinality of a product-free set. The former problem is attributed to Babai and S\'os~\cite{BS} in the work of Giudici and Hart~\cite{GH}. Square roots of elements of $S$ are crucial to the maximality criterion in~\cite[Lemma 3.1]{GH}; a quadratic estimate for the distinct-factor variant cannot be transferred to our convention (see Kedlaya's correction in~\cite{KedSurvey}). Anabanti~\cite[Question 3.29]{Ana} asks whether $|G|>2k(2k-1)$ is possible for some $k\ge4$. Part I~\cite{PartI} contains finite witnesses and a universal cubic bound. Here we address the asymptotic exponent rather than the classification of small sets.
+
+\begin{theorem}[Main construction]\label{thm:main}
+For each $s\in\{14,16\}$ and integer $d\ge1$ with $\gcd(d,6)=1$, let $q=2^{sd}$. There exists a finite group $G$ of order $q^3$, nilpotency class exactly two and exponent exactly four, with a central LMPFS $S$ of size $5(q-1)$.
+\end{theorem}
+\begin{corollary}\label{cor:asym}
+With $N(k)$ as above,
+\[
+ \limsup_{k\to\infty}\frac{N(k)}{k^3}\ge\frac1{125}.
+\]
+In particular no bound $N(k)=O(k^{3-\varepsilon})$ holds for any $\varepsilon>0$. Together with the upper bound of Part I, the cubic exponent is sharp, in the precise sense $\limsup_{k\to\infty}\log N(k)/\log k=3$; equivalently the smallest LMPFS size has optimal universal lower-bound exponent $1/3$ as a function of group order.
+\end{corollary}
+\noindent\textbf{Formal scope.} The three Lean existence theorems certify the group order, set cardinality and inclusion-maximal product-freeness (equal factors allowed). Centrality follows within the formalised explicit lift; the stronger exact class and exponent assertions are retained from the written proof. See Section~\ref{sec:formal} for the precise correspondence.
+
+The proof of Theorem~\ref{thm:main} is independent of Part I, its small-order computations and its formalisation. Only the matching upper estimate is imported from that work (and recalled here for completeness). We do not claim $N(k)=\Theta(k^3)$ as $k$ runs over all positive integers, or that $1/125$ is the best constant.
+
+\section{The cyclotomic criterion}\label{sec:criterion}
+Write $F=\F_{2^t}$ and $F^*=F\setminus\{0\}$. A binary cap in $F^2$, considered as a $2t$-dimensional vector space over $\F_2$, is a set of nonzero vectors containing no three distinct vectors with sum zero. Over $\F_2$ this is exactly a set $C$ disjoint from $C+C$. A nonempty cap is complete if it is maximal under inclusion, equivalently if every vector outside $C\cup\{0\}$ is a sum of two elements of $C$: adding such a vector can create a forbidden triple only if it is such a sum. In projective language the ambient space is $\mathrm{PG}(2t-1,2)$, with no ambiguity from scalar multiples.
+
+For $\lambda\in F^*$ and a nonempty parameter set $\Lambda\subseteq F^*$ define
+\[
+ Q_\lambda=\{(x,\lambda x^3):x\in F^*\},\qquad
+ C_\Lambda=\bigcup_{\lambda\in\Lambda}Q_\lambda.
+\]
+The graphs are disjoint, hence $|C_\Lambda|=|\Lambda|(|F|-1)$. They are orbits for the action $a\cdot(x,y)=(ax,a^3y)$ of $F^*$, motivating the term cyclotomic. Throughout the group construction we require $1\in\Lambda$.
+
+\begin{lemma}[Cyclotomic criterion]\label{lem:criterion}
+The set $C_\Lambda$ is a cap if and only if
+\begin{equation}\label{eq:triple}
+ \lambda a^3+\mu(1+a)^3\ne\nu
+ \quad(a\in F\setminus\{0,1\},\ \lambda,\mu,\nu\in\Lambda).
+\end{equation}
+For $u\ne0$, the point $(u,cu^3)$ is a sum of two cap points exactly when $c=\lambda a^3+\mu(1+a)^3$ for such $a$ and some $\lambda,\mu\in\Lambda$. The vertical nonzero points covered by sums are precisely $(0,v)$ with $v\in(\lambda+\mu)(F^*)^3$ for some distinct $\lambda,\mu\in\Lambda$.
+\end{lemma}
+\begin{proof}
+If the first coordinate of the sum is $u\ne0$, write the first coordinates of the summands as $au$ and $(1+a)u$. Neither may vanish. Dividing the second coordinate of their sum by $u^3$ gives the displayed expression. A sum with first coordinate zero has equal first coordinates in both summands, giving $(\lambda+\mu)x^3$; this is nonzero exactly when the coefficients differ. The cap itself has no vertical point. These observations give all claims.
+\end{proof}
+
+The existence of a forbidden solution in~\eqref{eq:triple} is invariant under permutation of the three coefficients: it is equivalent to the existence of nonzero $x,y,z$ with $x+y+z=0$ and $\lambda x^3+\mu y^3+\nu z^3=0$. Normalising by $z$ gives $a=x/z$ and $1+a=y/z$. Thus for repeated coefficients one may arrange $\lambda=\mu$, and for three distinct coefficients it suffices to test one ordering of each unordered triple.
+
+For even $t$, $3\mid 2^t-1$, so $F^*/(F^*)^3$ has three classes. By Lemma~\ref{lem:criterion}, vertical coverage is equivalent to the differences $\lambda+\mu$ meeting all three classes. Completeness also requires horizontal coverage; checking this in a single field alone is not sufficient for passage to extensions.
+
+\section{Reciprocal dependence and extension}\label{sec:extend}
+Let $\Tr_F:F\to\F_2$ be the absolute trace. The map $a\mapsto a^2+a$ is linear over $\F_2$ with kernel $\{0,1\}$. Its image is contained in the trace-zero subspace by telescoping. The trace is nonzero, since its representing nonzero polynomial has degree $2^{t-1}<2^t$, so the two spaces have the same size $2^{t-1}$ and coincide.
+
+\begin{lemma}[Reciprocal-dependence coverage]\label{lem:recip}
+Assume $t$ is even, $|\Lambda|$ is odd and
+\begin{equation}\label{eq:D}
+ \sum_{\lambda\in\Lambda}\lambda^{-1}=0.
+\end{equation}
+Then every point outside $C_\Lambda$ with nonzero first coordinate is a sum of two points from a single graph $Q_\lambda$.
+\end{lemma}
+\begin{proof}
+The identity $a^3+(1+a)^3=1+a+a^2$ shows that, for $c\ne\lambda$, the equation $c=\lambda(a^3+(1+a)^3)$ has a solution with $a\notin\{0,1\}$ exactly when $\Tr_F(c/\lambda)=0$, since $\Tr_F(1)=0$. (The restriction $c\ne\lambda$ excludes the two forbidden roots.) If $c\notin\Lambda$ were uncovered by all diagonal pairs, we would have $\Tr_F(c/\lambda)=1$ for every $\lambda$. Summing gives $1=\Tr_F(c\sum\lambda^{-1})=0$, a contradiction. This includes $c=0$.
+\end{proof}
+
+For even $t$, the diagonal condition in~\eqref{eq:triple} is precisely $\Tr_F(\nu/\lambda)=1$ when $\nu\ne\lambda$; for $\nu=\lambda$ the only roots are $0,1$. This can be viewed as a parity constraint on additive characters rather than a character-sum estimate: the product of $(-1)^{\Tr_F(c/\lambda)}$ over the parameters is identically one. Odd cardinality rules out all characters being negative.
+
+\begin{theorem}[Extension lemma]\label{thm:extension}
+Let $K=\F_{2^s}$ with $s$ even and $\Lambda\subseteq K^*$ contain $1$ and have odd cardinality. Assume the following conditions in $K$:
+\begin{enumerate}
+\item[(D)] $\sum_{\lambda\in\Lambda}\lambda^{-1}=0$;
+\item[(T)] $\Tr_K(\mu/\lambda)=1$ for all distinct $\lambda,\mu\in\Lambda$;
+\item[(I)] for each unordered triple of distinct parameters, in one ordering $(\lambda,\mu,\nu)$, the cubic
+\begin{equation}\label{eq:P}
+ P_{\lambda,\mu,\nu}(X)=(\lambda+\mu)X^3+\mu X^2+\mu X+\mu+\nu
+\end{equation}
+is irreducible over $K$;
+\item[(V)] the nonzero differences $\lambda+\mu$ meet every class in $K^*/(K^*)^3$.
+\end{enumerate}
+For every $d\ge1$ coprime to $6$, embed $K$ in $F=\F_{2^{sd}}$. Then the same parameters define a complete cap $C_\Lambda$ in $F^2$.
+\end{theorem}
+\begin{proof}
+\emph{Cap property.} By permutation symmetry it suffices to treat the repeated and distinct cases described in Section~\ref{sec:criterion}. For repeated coefficients, use $\Tr_F(z)=d\Tr_K(z)$ for $z\in K$ (the trace sum repeats in blocks of length $s$). Since $d$ is odd, (T) persists, and the diagonal test excludes all forbidden solutions. The case with all three equal is excluded by $a^2+a=0$. For distinct coefficients the forbidden equation is $P(a)=0$. An irreducible cubic over $K$ has roots of degree three over $K$. If one belonged to $F$, the tower law would force $3\mid d$, contrary to the hypothesis. Thus~\eqref{eq:triple} holds.
+
+\emph{Horizontal coverage.} Condition (D) is an identity in the embedded field. Since $sd$ is even, Lemma~\ref{lem:recip} applies in $F$.
+
+\emph{Vertical coverage.} Let $Q=|K|$. For $z\in K^*$,
+\[
+ z^{(Q^d-1)/3}=(z^{(Q-1)/3})^{1+Q+\cdots+Q^{d-1}}.
+\]
+The quantity in parentheses is a cube root of unity in $K$. Since $Q\equiv1\pmod3$, the outer exponent is $d$ modulo three; raising to that power permutes the three cube roots of unity. Thus representatives of all three classes in $K$ remain representatives in $F$. By Lemma~\ref{lem:criterion}, every vertical nonzero point is covered. This proves completeness.
+\end{proof}
+
+\begin{remark}[Scope of the extension mechanism]
+A complete cap at a seed field need not extend merely because its forbidden cubics remain root-free. Condition (D) provides an extension-stable reason for horizontal coverage. For each of the three seeds below, even extension degree destroys (T), while a degree divisible by three makes the irreducible cubics split (their roots are neither $0$ nor $1$). The restriction $\gcd(d,6)=1$ is therefore exact for extension with each unchanged parameter set. No assertion for all large $t$ is made.
+\end{remark}
+
+\section{Three explicit finite certificates}\label{sec:seed}
+For $s=14,16$ let $K_s=\F_2[X]/(p_s)$, where
+\[
+ p_{14}=X^{14}+X^5+X^3+X+1,\qquad
+ p_{16}=X^{16}+X^5+X^3+X^2+1.
+\]
+Encode an element by the integer whose bit $i$ is the coefficient of $X^i$; the moduli are encoded by $16427$ and $65581$, respectively. Addition is bitwise XOR. The seed data, with inverse lists in the same order, are as follows.
+\begin{center}\small
+\begin{tabular}{clrrrrr}
+\toprule
+$s$ & List & \multicolumn{5}{c}{Entries}\\\midrule
+14 & $\Lambda_A$ & 1&4865&5100&6331&13751\\
+   & Inverses & 1&13745&590&13597&739\\\addlinespace
+14 & $\Lambda_B$ & 1&786&7486&7490&16076\\
+   & Inverses & 1&13621&7666&2035&12085\\\addlinespace
+16 & $\Lambda_C$ & 1&36402&29318&41058&42575\\
+   & Inverses & 1&30522&45518&38952&24285\\\bottomrule
+\end{tabular}
+\end{center}
+The degree-16 seed was found by GPT-6.2 Chat. The two degree-14 seeds were found subsequently by Claude Opus in the cross-model audit.
+
+\begin{proposition}[Finite verification]\label{prop:seed}
+Both moduli are irreducible. Each of the three parameter sets above satisfies (D), (T), (I) and (V) of Theorem~\ref{thm:extension} in its indicated field.
+\end{proposition}
+\begin{proof}[Computer-assisted proof]
+The standalone Python checker \nolinkurl{verify_seeds.py} (in the supplement) verifies irreducibility by\[X^{2^s}\equiv X\pmod{p_s},\qquad \gcd(p_s,X^{2^i}-X)=1\quad(1\le i\le s/2).\]A reducible degree-$s$ polynomial has an irreducible factor of degree at most $s/2$; the polynomial $X^{2^s}-X$ is square-free. Field multiplication is carryless multiplication followed by reduction modulo $p_s$.
+
+For each list, the XOR of its inverses is zero and the ordered trace matrix $(\Tr_{K_s}(\lambda_i/\lambda_j))$ is $J+I_5$. The cube-character values on distinct pair differences are $\{1,8648,8649\}$ for both degree-14 seeds and $\{1,44234,44235\}$ for the degree-16 seed. For all unordered pairs with repetition the checker computes
+\[
+ V_{\lambda,\mu}=\{\lambda a^3+\mu(1+a)^3:a\in K_s\setminus\{0,1\}\}.
+\]
+It verifies that each such set avoids $\Lambda$ and that their union, already the union of the diagonal sets, equals $K_s\setminus\Lambda$. The permutation argument in Section~\ref{sec:criterion} justifies unordered pairs; in particular each of the ten distinct-coefficient cubics has no root outside the excluded endpoints, and neither endpoint is a root since $P(0)=\mu+\nu$ and $P(1)=\lambda+\nu$. Thus each cubic is irreducible. The exact output is preserved and was reproduced in the earlier revision session. No discovery search is needed to verify the result. In addition, the Lean certificates independently establish these hypotheses by verified arithmetic in the binary polynomial quotient, trial division for the modulus, and Frobenius--B\'ezout certificates for all 60 ordered distinct triples per seed; see Section~\ref{sec:formal}.
+\end{proof}
+
+\subsection{Independent checks and the scope of the census}
+The original two GPT Python implementations for $\Lambda_C$ use exhaustive evaluations of the reduced equations and, respectively, polynomial gcds with $X^{65536}-X$; they share the mathematical reduction and were written by the same model session. Claude independently reconstructed the proof and wrote three additional verifiers without reading those implementations. GAP uses its native finite fields, checks all 125 ordered triples (including all 60 orderings of distinct coefficients), and constructs a consistent polycyclic group, checking its square map on all nonzero quotient coordinates. PARI/GP tests the conditions directly in extension degrees $1,2,3,5,7$ for all three seeds; $1,5,7$ pass and $2,3$ exhibit the predicted failures. The C verifier checks cap completeness by the definition, enumerating all unordered distinct pairs and scanning the whole ambient vector space; it does not depend on the cyclotomic reduction. The counts are $3\,354\,992\,655$ pairs for each degree-14 seed and $53\,685\,288\,975$ for the degree-16 seed. Sorted point lists from GAP and C have matching recorded hashes. These are reported audit executions; the revision replayed only the standalone Python checker, not those larger computations. All sources and logs are included in the supplement.
+
+The audit also reports an exhaustive census of five-parameter seeds satisfying (D), (T), (I), (V), normalised to contain $1$: none in degrees $6,8,10,12$, 140 in degree 14 (two classes under scaling and Frobenius), and 6640 in degree 16 (86 classes). In degrees $2,4$ the trace constraints already exclude five parameters. This census was not independently replayed by the GPT coordination session or in this revision. It establishes a reported minimum seed degree of 14 \emph{within the five-parameter class}, not for arbitrary larger odd parameter sets. Neither the census nor any classification of seeds is used in the main theorem.
+
+\section{From caps to locally maximal product-free sets}\label{sec:group}
+\begin{proposition}[Group lifting]\label{prop:group}
+Let $F=\F_{2^t}$ with $t\ge2$. Suppose $C\subseteq F^2$ is a complete cap containing $Q_1$. Then there is a group $G$ of order $|F|^3$, nilpotency class two and exponent four, in which $\{(0,u,z):(u,z)\in C\}$ is a central LMPFS.
+\end{proposition}
+\begin{proof}
+Fix an arbitrary binary basis of $F$. Denote coordinatewise multiplication in this basis by $x\wedge y$; this is a symmetric $\F_2$-bilinear operation with $x\wedge x=x$ (not an exterior product). On $F^3$ set
+\begin{equation}\label{eq:law}
+ (x,u,z)(y,v,w)=(x+y,u+v+x\wedge y,z+w+xy^2).
+\end{equation}
+The correction $\beta(x,y)=(x\wedge y,xy^2)$ is binary bilinear, because squaring is additive in characteristic two. Bilinearity gives
+\[
+ \beta(x,y)+\beta(x+y,h)=\beta(y,h)+\beta(x,y+h),
+\]
+so the law is associative. The identity is $(0,0,0)$ and the two-sided inverse of $(x,u,z)$ is $(x,u+x,z+x^3)$. Therefore this is a group of order $|F|^3$. Its subgroup $A=\{0\}\times F^2$ is central and elementary abelian, and the quotient by $A$ is elementary abelian. Moreover
+\begin{equation}\label{eq:square}
+ (x,u,z)^2=(0,x,x^3).
+\end{equation}
+Every square has order at most two, and a nonzero first coordinate gives order four. For first coordinates $1$ and $y\notin\{0,1\}$ the two products in opposite orders differ in the third coordinate by $y^2+y\ne0$. Thus the group is nonabelian and its class is exactly two.
+
+Set $S=\{(0,u,z):(u,z)\in C\}$. Product-freeness follows from the additive cap property inside $A$. For any $g\notin S$, the following exhaustive cases show that $S\cup\{g\}$ is not product-free. If $g=1_G$, then $gg=g$. If $g\in A\setminus(S\cup\{1_G\})$, completeness gives $g=s_1s_2$ for two elements of $S$. If $g\notin A$, then its first coordinate $x$ is nonzero, and~\eqref{eq:square} lies in $S$ because $Q_1\subseteq C$. Here the forbidden product uses $g$ twice. Hence $S$ is locally maximal in $G$.
+\end{proof}
+
+Note that $S\cup SS=A$ in this construction, since $S$ is nonempty and $1_G\in SS$. It does not fill $G$ in the sense of Street--Whitehead (see~\cite{AH}); cap completeness within $A$ is not the same as filling the whole group. The elements outside $A$ are excluded by squares, not by coverage with products of members of $S$.
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Apply Proposition~\ref{prop:seed} and Theorem~\ref{thm:extension} with either $s=14$ or $s=16$. The resulting cap has exactly $5(q-1)$ points and contains $Q_1$. Proposition~\ref{prop:group} gives the required group and set.
+\end{proof}
+
+\section{Asymptotic consequence and the companion upper bound}\label{sec:upper}
+Theorem~\ref{thm:main} implies
+\[
+ N(5(2^{sd}-1))\ge 2^{3sd}\qquad(s\in\{14,16\},\ \gcd(d,6)=1).
+\]
+Fix either seed degree $s$. Take, for instance, $d=6j+1$, $j\ge0$, and $k=5(q-1)$. Then
+\[
+ \frac{N(k)}{k^3}\ge \frac1{125}\left(\frac q{q-1}\right)^3
+ \longrightarrow \frac1{125}
+\]
+where the arrow refers to the right-hand side. Also $N(k)/k^2\ge q^3/[25(q-1)^2]\to\infty$ along the same sequence. In particular these examples satisfy $|G|>2k(2k-1)$ and strengthen the existence statement of Anabanti's Question 3.29 to an unbounded ratio to $k^2$. No minimality of $S$ within its group is required for these consequences.
+
+For an autonomous account we recall the elementary upper-bound argument of Part I~\cite[Theorem A]{PartI}; it is not a new result of this paper and does not require the census in Part I.
+\begin{theorem}[Part I, recalled]\label{thm:upper}
+For a finite group with an LMPFS of size $k$,
+\[
+ |G|\le (3k+1)|T|\le9k^3+2k+1,
+ \qquad T=S\cup SS\cup SS^{-1}\cup S^{-1}S.
+\]
+\end{theorem}
+\begin{proof}
+The covering criterion~\cite[Lemma 3.1]{GH} says $G=T\cup R$, where $R=\{g:g^2\in S\}$. Indeed, an element outside $S$ cannot be added precisely when it belongs to one of the three product or quotient sets or has square in $S$ (the identity already lies in $T$). Counting the diagonal quotients only once gives $\tau=|T|\le k+k^2+2(k^2-k)+1$.
+
+If $g\in R$, multiplication by $g$ injects $C_G(g)\cap R$ into $C_G(g)\setminus R$: for commuting $y\in R$, $(gy)^2=g^2y^2\in SS$ and thus is not in $S$. The latter set is contained in $T$, so $|C_G(g)|\le2\tau$.
+
+Put $X=G\setminus T$ and $M=|X|$. All squares of elements of $X$ belong to $S$. The number of ordered pairs $(x,y)\in X^2$ with equal squares is at least $M^2/k$ by Cauchy--Schwarz. Writing $y=xt$, the equality of squares is equivalent to $x^{-1}tx=t^{-1}$. For fixed $t$ its solution set is empty or a coset of $C_G(t)$. For $t\in T$ there are at most $M$ pairs; for $t\notin T$ we have $t\in R$ and at most $2\tau$ pairs. Thus the number is at most $3\tau M$. If $M=0$ the assertion follows immediately; otherwise $M\le3k\tau$. Multiplying out gives the stated bound.
+\end{proof}
+\begin{proof}[Proof of Corollary~\ref{cor:asym}]
+The preceding lower estimate proves the limsup inequality and excludes every exponent strictly smaller than three. The recalled upper bound proves $N(k)=O(k^3)$, so $1/125\le\limsup N(k)/k^3\le9$ and $\limsup_{k\to\infty}\log N(k)/\log k=3$. Neither a positive lower bound on the liminf nor optimality of the limsup constant follows. For the equivalent inverse statement, every LMPFS of size $k$ satisfies $|G|\le12k^3$, whereas the constructed groups have an LMPFS of size at most $5|G|^{1/3}$. Thus no universal lower bound of order $|G|^{1/3+\varepsilon}$ is possible.
+\end{proof}
+Part I proves a weighted refinement with leading upper coefficient $27/8$ (Theorem B of the companion manuscript). That written proof is not certified in the present Lean development; the certified limsup upper coefficient is $9$. Neither the weighted refinement nor its validation is required here. The interval between the lower limsup constant and available upper constants is not resolved by our construction.
+
+\section{Caps, codes and related constructions}\label{sec:codes}
+\begin{proposition}\label{prop:code}
+For $t=sd$ as in Theorem~\ref{thm:main}, the cap columns give a binary linear code of length $k=5(2^t-1)$, dimension $k-2t$, minimum distance four and covering radius two. Its parity-check matrix contains the columns $(x,x^3)$ for all nonzero $x\in F$.
+\end{proposition}
+\begin{proof}
+Choose binary coordinates in $F^2$ and let $H$ have the cap points as its columns. Completeness means every vector is zero, a column, or a sum of two columns. Hence $H$ has full row rank $2t$ and every syndrome is realised by a vector of weight at most two. The radius is exactly two since $k+1<q^2$. Nonzero distinct columns and the cap condition imply that no set of one, two or three columns is dependent. If all unordered pair sums were distinct, $\binom{k}{2}\le q^2-1$ would hold. For $k=5(q-1)$, $q\ge16384$, this is false (indeed the difference is $(q-1)(23q-32)/2>0$). Two colliding distinct pairs share no column, so their four columns sum to zero. This proves distance exactly four. The claim about the BCH block follows from $1\in\Lambda$.
+\end{proof}
+
+The code is therefore quasi-perfect: its packing radius is one and its covering radius two. The cap--code correspondence is classical~\cite{DT,BHW}; the block $Q_1$ is the usual two-field-coordinate parity-check description of a primitive binary double-error-correcting BCH code: ordering $x=\alpha^i$ by a primitive element $\alpha$, the two syndromes are evaluations at $\alpha$ and $\alpha^3$, with those at $\alpha^2$ and $\alpha^4$ following by binary Frobenius. More generally, $Q_1$ is a cap because $x^3+y^3+(x+y)^3=xy(x+y)$; by itself it covers no nonzero vertical point. The property needed here is not simply a short complete cap but a complete cap containing the prescribed square-image graph. A general small complete cap, even with the same size, does not by itself provide the group lift in Proposition~\ref{prop:group}.
+
+There is substantial literature on infinite families of small complete caps, including constructions starting from finite seeds~\cite{DFP,KL,GL}. Thus neither the use of a finite starting cap nor the resulting code parameters alone constitute a novelty claim. For example, Davydov, Faina and Pambianco~\cite{DFP} study small caps and recursive constructions. A direct comparison must examine the distinguished graph and the five-parameter reciprocal condition, not just cap cardinalities. Related work on APN power functions and Sidon sets~\cite{CP,Carlet} studies stronger restrictions on sums of pairs, but maximality as a Sidon set is not maximality as a cap. On the group side, central cap constructions exploiting squares already occur in Anabanti's preprint~\cite[Proposition 2.1]{AnaPre}; see also Anabanti, Erskine and Hart~\cite[Lemma 3.7]{AEH} for a related common-square phenomenon; we do not claim the general idea of using squares is new.
+
+\begin{remark}[Limitations of the reciprocal mechanism]
+If three distinct nonzero parameters satisfy $1/\lambda+1/\mu+1/\nu=0$, then $\nu=\lambda\mu/(\lambda+\mu)$. Taking $a=\mu/(\lambda+\mu)$ gives $a\notin\{0,1\}$ and $\lambda a^3+\mu(1+a)^3=\nu$. Thus such a triple cannot define a cap. One parameter cannot have reciprocal sum zero either. Consequently five is the least possible odd size for \emph{this} mechanism, not a lower bound for all possible cyclotomic or group constructions.
+\end{remark}
+
+\section{Formal verification and scope}\label{sec:formal}
+The supplied Phase 6 project uses Lean 4.19.0 (commit \texttt{6caaee842e94}) and Mathlib revision \texttt{c44e0c8ee63ca166450922a373c7409c5d26b00b}. The project and its recorded logs accompany the supplement. No new Lean execution was performed for this editorial release; the reported checks below are those of Claude Opus's formalisation session.
+
+\subsection{Exact main statements}
+In \nolinkurl{Asymp/Main.lean}, the declarations \nolinkurl{family_seed14A}, \nolinkurl{family_seed14B} and \nolinkurl{family_seed16} take $d:\mathbb N$ with \texttt{Nat.Coprime d 6}, which excludes zero, and assert existence of a type $G$ with group and finite-type instances and a finite set $S$ such that
+\[
+ |G|=2^{3sd},\quad |S|=5(2^{sd}-1),\quad
+ \texttt{Phase4A.LocallyMaximal}\ S.
+\]
+Here $s=14,14,16$, respectively. The definition of product-freeness quantifies over all ordered pairs, allowing equality; local maximality includes nonemptiness and excludes every strictly larger product-free finite set. Thus the group order and LMPFS cardinality in Theorem~\ref{thm:main} are exactly those certified. The group is constructed via \nolinkurl{exists_group_of_cap} and \nolinkurl{explicit_locallyMaximal}; the law, square formula and central embedding are formalised in \nolinkurl{CentralExt.lean} and \nolinkurl{ExplicitGroup.lean}. Centrality is not a separate conjunct of the exported family theorems. Exact class two, exact exponent four and identification of the full centre are not asserted by those signatures; the written argument for class and exponent in Proposition~\ref{prop:group} is retained. The latter refinements are not separately certified here.
+
+\texttt{Asymp.N} is the natural-number supremum of orders of finite groups in Lean's universe \texttt{Type} (zero for an empty order set). The finite-set definitions and boundedness agree with the mathematical convention for $k\ge1$; transport from arbitrary higher universes to \texttt{Type} and the elementary nonemptiness example are not separate formal theorems here. The certified declarations \nolinkurl{N_family14}, \nolinkurl{N_family16}, \nolinkurl{N_le}, \nolinkurl{limsup_N_ge} and \nolinkurl{limsup_N_le} give
+\[
+ N(5(2^{sd}-1))\ge2^{3sd},\qquad N(k)\le9k^3+2k+1,
+\]
+\[
+ \frac1{125}\le\limsup_{k\to\infty}\frac{N(k)}{k^3}\le9.
+\]
+The theorem \nolinkurl{exponent_three} asserts a universal bound $|G|\le12|S|^3$ and, for every real $e<3$, the nonexistence of a real constant $C$ bounding all $|G|$ by $C|S|^e$ (real powers). \nolinkurl{exponent_three_optimal} supplies the counterexample for each $e,C$. \nolinkurl{N_not_quadratic} states that $N(k)/k^2$ is unbounded. The logarithmic formulation in Corollary~\ref{cor:asym} is a written consequence, not a separately printed Lean theorem. The weighted coefficient $27/8$ is not part of this certification.
+
+\subsection{Finite certificates and trust boundary}
+The three declarations \nolinkurl{Seeds.seed14A}, \nolinkurl{Seeds.seed14B} and \nolinkurl{Seeds.seed16} establish the predicate \texttt{Seed} over the indicated polynomial quotient. \nolinkurl{GF2.SeedCert.sound} converts five Boolean checks (modulus, D, T, I, V) into that predicate. The generator is not trusted: the modulus is tested by trial division and each distinct ordered cubic by a Frobenius reduction and a B\'ezout identity in the polynomial ring. The data are checked by \texttt{decide +kernel}, without \texttt{native\_decide}. The extension proof \nolinkurl{extension_complete} uses a root-exclusion argument for preservation of cubic classes, rather than the geometric-series calculation in the written proof. Both suffice for the same coverage conclusion. Only the needed direction of the completeness criterion is formalised; the census, obstruction of length three, Theorem R and the code parameters are not certified by this project.
+
+The archived build and clean-directory reproduction logs report success. The 43 declarations in \nolinkurl{AxiomCheck.lean} have dependencies contained in \texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound}; no added axiom, \texttt{sorryAx}, or \texttt{Lean.ofReduceBool} is reported. The archived \texttt{lean4checker} v4.19.0 logs report successful replay of the modules, including the root module on its second, isolated run after an out-of-memory termination. This is a replay using the Lean kernel, not an independently implemented kernel. The attempted nanoda check did not complete; no independent-kernel certification is claimed. Negative controls are recorded as sanity tests only. For this release, the three Python seed checkers were replayed and the Lean certificate data were regenerated, with byte-identical results; these are not new kernel checks. The exact signatures, source-to-statement mapping, version pins, and commands for reproduction are in the supplement.
+
+\section{Contributions, verification status and priority}\label{sec:status}
+All mathematical research, proof development, computations, formalisation and editorial preparation reported here were carried out by AI systems under human supervision. Nathan Bellavia directed the programme, selected and relayed artifacts, assigned independent tasks, and made scope and dissemination decisions. No personal mathematical proof, computational replay or specialist mathematical validation by the human supervisor is asserted.
+
+Claude Opus 5.5 developed the initial group law, cyclotomic ansatz and finite examples. GPT-6.2 Chat developed reciprocal-dependence coverage, the extension theorem, the degree-16 seed and its two verification implementations. Claude Opus performed the favourable cross-model audit, reconstructed the general proof, wrote the GAP, PARI/GP and C checks, discovered the two degree-14 seeds, and supplied the census and secondary results. The GPT-based coordination session replayed the two original Python verifiers, reviewed the extension argument and wrote and ran a separate reduced checker for all three seeds. GPT-6.2 Chat prepared the written exposition and earlier revision, and integrated the formalisation for this Research Preview. Claude Opus subsequently formalised Part II in Phase 6, including a verified seed checker and the three infinite-family theorems, the function $N(k)$, its limsup bounds and optimality of the cubic exponent. The archived Phase 6 build, axiom checks and replay logs are attributed to that AI session, not the supervisor.
+
+Part I's elementary upper bound is credited to the GPT collision-count argument and the companion programme, with Phase 4A formalisation by Codex. The Phase 6 project imports the unchanged Phase 4A sources for the matching upper bound. Part I remains a separate manuscript, not merged here. The corrected optional rigidity theorem for trace-linear coverage and five-parameter census are separate, nonformal results with no dependency into the main theorem. No human specialist review or journal peer review has been obtained.
+
+The bibliographic search has recovered classical maximality criteria, small-cap constructions and APN/code connections. It has not established that the precise extension-stable construction or its group-order consequence has no precedent. In particular some relevant papers were inspected only via abstracts or indexed extracts; specialised bibliographic databases and a systematic comparison of small-cap constructions remain outstanding. We state the mathematical result without a claim of first discovery in the literature. This Research Preview is not peer reviewed. The release files were prepared locally; no publication or external contact was undertaken during preparation.
+
+\begin{thebibliography}{99}
+\bibitem{PartI} AI-generated research under the supervision of N. Bellavia, \emph{Locally maximal product-free sets of small size: an elementary cubic bound, and $N(4)=40$, $N(5)=256$}, separate companion manuscript, 30 November 2026, Theorems A and B. Unpublished at the preparation of this preview.
+\bibitem{BS} L. Babai and V. T. S\'os, Sidon sets in groups and induced subgraphs of Cayley graphs, \emph{European J. Combin.} \textbf{6} (1985), 101--114.
+\bibitem{GH} M. Giudici and S. Hart, Small maximal sum-free sets, \emph{Electron. J. Combin.} \textbf{16} (2009), R59. \url{https://doi.org/10.37236/148}.
+\bibitem{KedSurvey} K. S. Kedlaya, Product-free subsets of groups, then and now, arXiv:0708.2295 (2007), note 1. \url{https://arxiv.org/abs/0708.2295}. See also his 1998 article, \emph{Amer. Math. Monthly} \textbf{105}, 900--906.
+\bibitem{Ana} C. S. Anabanti, Groups containing locally maximal product-free sets of size 4, \emph{Algebra Discrete Math.} \textbf{31} (2021), 167--194. \url{https://doi.org/10.12958/adm1347}.
+\bibitem{AnaPre} C. S. Anabanti, Three questions of Bertram on locally maximal sum-free sets II, Birkbeck Pure Mathematics Preprint Series no. 36 (2017), \url{https://eprints.bbk.ac.uk/26764/}.
+\bibitem{AEH} C. S. Anabanti, G. Erskine and S. B. Hart, Groups whose locally maximal product-free sets are complete, arXiv:1609.09662 (2016). \url{https://arxiv.org/abs/1609.09662}.
+\bibitem{AH} C. S. Anabanti and S. B. Hart, On a conjecture of Street and Whitehead on locally maximal product-free sets, \emph{Australas. J. Combin.} \textbf{63} (2015), 385--398.
+\bibitem{DT} A. A. Davydov and L. M. Tombak, Quasiperfect linear binary codes with distance 4 and complete caps in projective geometry, \emph{Problems Inform. Transmission} \textbf{25} (1989), 265--275. \url{https://www.mathnet.ru/eng/ppi669}.
+\bibitem{BHW} A. A. Bruen, L. Haddad and D. L. Wehlau, Binary codes and caps, \emph{J. Combin. Designs} \textbf{6} (1998), 275--284.
+\bibitem{DFP} A. A. Davydov, G. Faina and F. Pambianco, Constructions of small complete caps in binary projective spaces, \emph{Des. Codes Cryptogr.} \textbf{37} (2005), 61--80.
+\bibitem{KL} M. Khatirinejad and P. Lison\v ek, Classification and constructions of complete caps in binary spaces, \emph{Des. Codes Cryptogr.} \textbf{39} (2006), 17--31. \url{https://doi.org/10.1007/S10623-005-2140-Y}.
+\bibitem{GL} D. J. Grynkiewicz and V. F. Lev, 1-saturating sets, caps, and doubling-critical sets in binary spaces, \emph{SIAM J. Discrete Math.} (2010). \url{https://doi.org/10.1137/090747099}.
+\bibitem{CP} C. Carlet and S. Picek, On the exponents of APN power functions and Sidon sets, sum-free sets, and Dickson polynomials, \emph{Adv. Math. Commun.} (2023). \url{https://doi.org/10.3934/amc.2021064}.
+\bibitem{Carlet} C. Carlet, On APN functions whose graphs are maximal Sidon sets, Cryptology ePrint Archive, Report 2023/621, \url{https://eprint.iacr.org/2023/621}.
+\end{thebibliography}
+\end{document}

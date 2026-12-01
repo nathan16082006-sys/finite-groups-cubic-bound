@@ -1,0 +1,11 @@
+README.md: OK
+PROOF.md: OK
+RESEARCH_STATE.md: OK
+BIBLIOGRAPHY.md: OK
+seed.json: OK
+search_seed.c: OK
+verify_seed.py: OK
+verify_algebraic.py: OK
+seed_search.log: OK
+verify_seed.log: OK
+verify_algebraic.log: OK

@@ -1,0 +1,9 @@
+t=16 : listes C et GAP identiques
+t=14 A : listes C et GAP identiques
+t=14 B : listes C et GAP identiques
+d3cf3132a349e064f19d314bb717440edf9ca2f5c6a4c7dc77fd052cadef92b0  cap_points_c.txt
+db08c36564ab0372caf34eaad8bc3de41288851104ae00613b3a6dc05cdbbf24  cap_points_c_t14_4865.txt
+17d82fbffbf61d50c76ff63ad5d05c9a194285f2acc75ee083e888a095757abb  cap_points_c_t14_786.txt
+d3cf3132a349e064f19d314bb717440edf9ca2f5c6a4c7dc77fd052cadef92b0  cap_points_gap.txt
+db08c36564ab0372caf34eaad8bc3de41288851104ae00613b3a6dc05cdbbf24  cap_points_gap_t14_4865.txt
+17d82fbffbf61d50c76ff63ad5d05c9a194285f2acc75ee083e888a095757abb  cap_points_gap_t14_786.txt

@@ -1,0 +1,45 @@
+lean4checker e11f65c651edd58d68ba260015d2bfde5102cd7f (tag v4.19.0)
+== Phase4A.Theory
+exit=0 time=2.7s
+== Phase4A.Refined
+exit=0 time=2.7s
+== Phase4A.SmallBounds
+exit=0 time=3.4s
+== Phase4A.Witness
+exit=0 time=9.5s
+== Asymp.Cap
+exit=0 time=2.4s
+== Asymp.CentralExt
+exit=0 time=2.5s
+== Asymp.ExplicitGroup
+exit=0 time=2.7s
+== Asymp.Trace
+exit=0 time=2.5s
+== Asymp.Criterion
+exit=0 time=2.6s
+== Asymp.Extension
+exit=0 time=2.6s
+== Asymp.GF2Poly
+exit=0 time=3.0s
+== Asymp.GF2Field
+exit=0 time=2.9s
+== Asymp.Seeds.Seed14AData
+exit=0 time=2.5s
+== Asymp.Seeds.Seed14BData
+exit=0 time=2.4s
+== Asymp.Seeds.Seed16Data
+exit=0 time=2.4s
+== Asymp.Seeds.Seed14A
+exit=0 time=32.2s
+== Asymp.Seeds.Seed14B
+exit=0 time=30.4s
+== Asymp.Seeds.Seed16
+exit=0 time=42.3s
+== Asymp.Main
+exit=0 time=3.5s
+== Asymp.AxiomCheck
+exit=0 time=2.6s
+== Asymp (run 1, in sequence after the others: killed by the container OOM killer)
+exit=137 time=33.3s
+== Asymp (run 2, alone; root module, no declarations of its own)
+exit=0 time=87s

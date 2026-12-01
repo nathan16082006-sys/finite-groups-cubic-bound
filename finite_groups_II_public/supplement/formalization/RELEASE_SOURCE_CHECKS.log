@@ -1,0 +1,38 @@
+Phase6 source identical: Asymp/AxiomCheck.lean
+Phase6 source identical: Asymp/Cap.lean
+Phase6 source identical: Asymp/CentralExt.lean
+Phase6 source identical: Asymp/Criterion.lean
+Phase6 source identical: Asymp/ExplicitGroup.lean
+Phase6 source identical: Asymp/Extension.lean
+Phase6 source identical: Asymp/GF2Field.lean
+Phase6 source identical: Asymp/GF2Poly.lean
+Phase6 source identical: Asymp/Main.lean
+Phase6 source identical: Asymp/Seeds/Seed14A.lean
+Phase6 source identical: Asymp/Seeds/Seed14AData.lean
+Phase6 source identical: Asymp/Seeds/Seed14B.lean
+Phase6 source identical: Asymp/Seeds/Seed14BData.lean
+Phase6 source identical: Asymp/Seeds/Seed16.lean
+Phase6 source identical: Asymp/Seeds/Seed16Data.lean
+Phase6 source identical: Asymp/Trace.lean
+Phase6 source identical: Asymp.lean
+Phase6 source identical: Phase4A/Refined.lean
+Phase6 source identical: Phase4A/SmallBounds.lean
+Phase6 source identical: Phase4A/Theory.lean
+Phase6 source identical: Phase4A/Witness.lean
+Phase6 source identical: Phase4A.lean
+Part I dependency identical: Phase4A/Refined.lean
+Part I dependency identical: Phase4A/SmallBounds.lean
+Part I dependency identical: Phase4A/Theory.lean
+Part I dependency identical: Phase4A/Witness.lean
+Part I dependency identical: Phase4A.lean
+Version pin identical: lakefile.toml
+Version pin identical: lake-manifest.json
+Version pin identical: lean-toolchain
+Archived log identical: build.log
+Archived log identical: environment.log
+Archived log identical: lean4checker.log
+Archived log identical: negative_controls.log
+Archived log identical: repro_from_archive.log
+Archived log identical: statements.log
+43 explicit Phase 6 axiom entries matched, only allowed standard axioms.
+Archived build success and root retry matched. Lean not run here.

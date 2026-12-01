@@ -1,0 +1,11 @@
+# Secondary results — scope-controlled version
+
+The main theorem does not depend on these findings. The source `../audit_opus/proofs/NOUVEAUX_RESULTATS.md` is preserved unchanged for historical evidence, not as the controlling current statement. The coordination notes in `../coordination/NOTES.md` and this dossier correct its interpretation.
+
+- **Proposition M (reported computation):** the census concerns exactly five-element sets satisfying D,T,I,V, normalised to contain 1, in even degrees through 16. The reported counts are 0 for 6,8,10,12; 140 for 14 (2 scaling/Frobenius classes); 6640 for 16 (86 classes). In degree 2 or 4 the available trace candidates already exclude five elements. Thus 14 is the reported minimum **for five parameters**, not an exclusion of all larger odd circuits in lower degrees. In a cap any nonempty zero reciprocal subsum is the entire set of odd size (trace argument in corrected R); its trace matrix has rank L−1 and hence L≤s+1. This does not imply L=5. The census code and logs are archived; no new replay of the census was made.
+- **Proposition B and Theorem R:** corrected proof and precise class of trace-linear certificates in `THEOREM_R_CORRECTED.md`. The finite nonpole sum includes the extra +1 term; shared poles are grouped. Not an assertion of global optimality of 1/125. Further independent review recommended.
+- **Non-extension examples:** audit reports five explicit uncovered points after degree-five extensions of earlier caps lacking (D), in `../audit_opus/logs/run_ext.log`. The universal non-extension assertion without (D) is conjectural, not implied by these examples or by R.
+- **Three-to-one square map:** optional group-law reduction in Proposition T of the original report, plus exploratory suborbit search. No new improved coefficient or general family demonstrated. No new computation in this revision.
+- **Conjecture C-seed:** existence of a five-parameter seed for every even degree at least 14 is conjectural; no search beyond 16 was conducted. Heuristic counts are not proofs.
+
+These results and their evidence are credited to Claude Phase 5B, with scope and Weil correction by the GPT coordination session. No human review or formalisation is claimed.

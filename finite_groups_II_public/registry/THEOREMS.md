@@ -1,0 +1,26 @@
+# Part II — Theorem registry
+
+Research Preview — not peer reviewed, 1 December 2026. All statements use equal factors (C1). The identifiers below are stable; numbers refer to `main.tex` and `main.pdf`.
+
+| ID | Location | Statement / scope | Dependencies | Evidence and origin |
+|---|---|---|---|---|
+| II-01 | Lemma 2.1 | Normalised cyclotomic cap criterion and horizontal/vertical sum sets; permutation symmetry | finite-field arithmetic, binary cap definition | written proof; Claude cyclotomic ansatz, reconstructed by GPT; Lean cap criterion, symmetry and needed coverage direction |
+| II-02 | Lemma 3.1 | Odd reciprocal dependence in even degree yields all horizontal exterior points by same-orbit sums | II-01, trace and Artin–Schreier image | written proof; GPT; Lean exists_diag_of_D |
+| II-03 | Theorem 3.2 | Conditions D,T,I,V extend for every positive d coprime to 6 | II-01, II-02, field degree tower, cubic characters | written proof; GPT; GPT coordination favourable reading; Claude Opus favourable independent reconstruction; Lean extension_complete |
+| II-04 | Proposition 4.1 | Three seeds: two degree 14, one degree 16; D,T,I,V; ten distinct triples per seed suffice | II-01 for ordering reduction; finite certificate | GPT two original Python verifiers for s=16; Claude GAP/PARI/C for all seeds; GPT coordination checker replayed here; kernel-checked Phase 6 seed certificates |
+| II-05 | Proposition 5.1 | Complete cap containing Q1 gives a central LMPFS in a class-two exponent-four group of order q³ | cap completeness; explicit bilinear law | written proof; Claude group mechanism reconstructed by GPT; Lean explicit group, central embedding, squares and LMPFS; exact class/exponent not separately certified |
+| II-06 | Theorem 1.1 | For s∈{14,16}, every d≥1 with gcd(d,6)=1, q=2^(sd), group of order q³ with central LMPFS of size 5(q−1) | II-03, II-04, II-05 | uniform written proof; Lean family_seed14A/B and family_seed16 certify existence/order/cardinality/LMPFS; additional structure from written proof; no mathematical dependence on Part I |
+| I-10 | Theorem 6.1 (recalled) | Universal upper bound (3k+1) card(T) ≤ 9k³+2k+1 | classical maximality, centraliser injection, equal-square collisions, Cauchy–Schwarz | Part I Phase 5A registry R10/R12; Lean Phase4A.universal_cubic, reused by Asymp.upper_bound and N_le; not newly run here |
+| II-07 | Corollary 1.2, §6 | limsup N(k)/k³ ≥ 1/125; N(k) not O(k^(3−ε)) for any ε>0 | II-06 | written asymptotic argument; Lean limsup_N_ge and exponent_three_optimal |
+| II-08 | Corollary 1.2, §6 | limsup log N(k)/log k = 3 (inverse exponent 1/3); 1/125 ≤ limsup N(k)/k³ ≤ 9 | II-07, I-10 | Lean exponent_three and limsup_N_le/ge; log-ratio and inverse-exponent formulations are written consequences; no census or weighted refinement dependency |
+| II-09 | Proposition 7.1 | Binary [5(q−1),5(q−1)−2t,4] code of covering radius 2 containing Q1 block | II-03, II-04; cap/code correspondence | written proof; parameters not claimed historically new |
+| II-10 | Remarks §§3,7 | Unchanged seed fails when 2 or 3 divides d; odd reciprocal mechanism cannot use 1 or 3 parameters | II-01, II-04, elementary identities | written proof; GPT |
+
+| II-S1 | Section 4.1; separate secondary dossier | Census of five-parameter seeds only: 0 in degrees 2,4,6,8,10,12; 140 in 14, 6640 in 16; 2 and 86 classes | D,T,I,V and finite enumeration; degree 2,4 trace candidates | Claude reported census, no replay here; no exclusion of larger sets |
+| II-S2 | Secondary results, Theorem R | Rigidity only for defined trace-linear certificates with q≥16(L²+1)²; D and odd L≥5 in cap case | Artin–Schreier, Weil, circuit property, Proposition B | Claude proof; correction by GPT coordination; optional, further independent review recommended |
+
+**Validation status:** Claude's independent cross-model audit of the main construction is favourable. The two original GPT programs are distinct implementations from one session, not two inter-model audits. All three seeds were verified by the GPT coordination checker, reproduced in this revision with byte-identical output. Claude's GAP, PARI/GP, C and census executions are recorded from the audit, not newly executed here. Phase 6 certifies the core construction, three seeds, N(k) and sharp exponent, as detailed in LEAN_CORRESPONDENCE.md. Exact class/exponent, full centre, log-ratio restatement, code and secondary claims are not separately formalised. No human expert validation, peer review or priority claim; local preparation only. Part I's certification status is recorded as reported in its supplied registry; no new Lean run or census.
+
+**Explicit nonclaims:** a cubic lower bound for all k; optimality of 1/125; minimality of five among all cap constructions; a result for all t; exclusion of larger odd seeds in degrees below 14; global optimality within mechanisms other than the defined trace-linear class; a new classification of N(4), N(5); historical priority of the construction or the cubic exponent.
+
+See `LEAN_CORRESPONDENCE.md` for the precise declaration-level mapping, including partial structural results. The certified upper limsup constant is 9; the separate Part I written refinement 27/8 is not certified here.

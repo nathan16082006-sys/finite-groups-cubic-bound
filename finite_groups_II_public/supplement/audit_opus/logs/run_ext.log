@@ -1,0 +1,30 @@
+(1) graines s = 14 (module 16427 = X^14+X^5+X^3+X+1)
+  s=14 d=1 (t=14, |G|=2^42) : (D) 1 (T) 1 cap(triplets ordonnes fautifs=0) (I) 1 racines=[0, 0, 0, 0, 0, 0, 0, 0, 0, 0] (V) 1 [3 classe(s)]
+  s=14 d=2 (t=28, |G|=2^84) : (D) 1 (T) 0 cap(triplets ordonnes fautifs=60) (I) 1 racines=[0, 0, 0, 0, 0, 0, 0, 0, 0, 0] (V) 1 [3 classe(s)]
+  s=14 d=3 (t=42, |G|=2^126) : (D) 1 (T) 1 cap(triplets ordonnes fautifs=60) (I) 0 racines=[3, 3, 3, 3, 3, 3, 3, 3, 3, 3] (V) 0 [1 classe(s)]
+  s=14 d=5 (t=70, |G|=2^210) : (D) 1 (T) 1 cap(triplets ordonnes fautifs=0) (I) 1 racines=[0, 0, 0, 0, 0, 0, 0, 0, 0, 0] (V) 1 [3 classe(s)]
+  s=14 d=7 (t=98, |G|=2^294) : (D) 1 (T) 1 cap(triplets ordonnes fautifs=0) (I) 1 racines=[0, 0, 0, 0, 0, 0, 0, 0, 0, 0] (V) 1 [3 classe(s)]
+PASS  graine [1, 4865, 5100, 6331, 13751] : hypotheses verifiees dans F pour d = 1, 5, 7 et en echec pour d = 2, 3
+  s=14 d=1 (t=14, |G|=2^42) : (D) 1 (T) 1 cap(triplets ordonnes fautifs=0) (I) 1 racines=[0, 0, 0, 0, 0, 0, 0, 0, 0, 0] (V) 1 [3 classe(s)]
+  s=14 d=2 (t=28, |G|=2^84) : (D) 1 (T) 0 cap(triplets ordonnes fautifs=60) (I) 1 racines=[0, 0, 0, 0, 0, 0, 0, 0, 0, 0] (V) 1 [3 classe(s)]
+  s=14 d=3 (t=42, |G|=2^126) : (D) 1 (T) 1 cap(triplets ordonnes fautifs=60) (I) 0 racines=[3, 3, 3, 3, 3, 3, 3, 3, 3, 3] (V) 0 [1 classe(s)]
+  s=14 d=5 (t=70, |G|=2^210) : (D) 1 (T) 1 cap(triplets ordonnes fautifs=0) (I) 1 racines=[0, 0, 0, 0, 0, 0, 0, 0, 0, 0] (V) 1 [3 classe(s)]
+  s=14 d=7 (t=98, |G|=2^294) : (D) 1 (T) 1 cap(triplets ordonnes fautifs=0) (I) 1 racines=[0, 0, 0, 0, 0, 0, 0, 0, 0, 0] (V) 1 [3 classe(s)]
+PASS  graine [1, 786, 7486, 7490, 16076] : hypotheses verifiees dans F pour d = 1, 5, 7 et en echec pour d = 2, 3
+(2) certificats de non-prolongement en degre d = 5 (t = 5s)
+  s=8 d=1 (t=8, |G|=2^24) : (D) 0 (T) 1 cap(triplets ordonnes fautifs=0) (I) 1 racines=[0] (V) 1 [3 classe(s)]
+  t=8,  |L|=3 (phase 3A) Lambda=[1, 182, 123] : relation (D) 0 ; c non couvert dans GF(2^40) : TROUVE apres 56 tirages (9 passant les traces) c = b^39 + b^37 + b^36 + b^33 + b^32 + b^31 + b^30 + b^29 + b^28 + b^27 + b^25 + b^23 + b^22 + b^20 + b^17 + b^15 + b^13 + b^12 + b^11 + b^10 + b^7 + b^6 + b^5 + b
+PASS  t=8,  |L|=3 (phase 3A) : certificat explicite de non-completude en d = 5
+  s=10 d=1 (t=10, |G|=2^30) : (D) 0 (T) 1 cap(triplets ordonnes fautifs=0) (I) 1 racines=[0] (V) 1 [3 classe(s)]
+  t=10, |L|=3 (phase 3A) Lambda=[1, 665, 706] : relation (D) 0 ; c non couvert dans GF(2^50) : TROUVE apres 322 tirages (32 passant les traces) c = b^49 + b^47 + b^44 + b^43 + b^40 + b^39 + b^37 + b^36 + b^35 + b^31 + b^28 + b^24 + b^23 + b^21 + b^20 + b^18 + b^16 + b^14 + b^13 + b^12 + b^8 + b^7 + b^5 + b^2 + b + 1
+PASS  t=10, |L|=3 (phase 3A) : certificat explicite de non-completude en d = 5
+  s=10 d=1 (t=10, |G|=2^30) : (D) 0 (T) 1 cap(triplets ordonnes fautifs=0) (I) 1 racines=[0, 0, 0, 0] (V) 1 [3 classe(s)]
+  t=10, |L|=4 (phase 3A) Lambda=[1, 433, 211, 468] : relation (D) 0 ; c non couvert dans GF(2^50) : TROUVE apres 18689 tirages (1158 passant les traces) c = b^48 + b^46 + b^38 + b^37 + b^36 + b^35 + b^34 + b^32 + b^31 + b^28 + b^27 + b^26 + b^24 + b^23 + b^21 + b^19 + b^14 + b^11 + b^7 + b^3 + 1
+PASS  t=10, |L|=4 (phase 3A) : certificat explicite de non-completude en d = 5
+  s=12 d=1 (t=12, |G|=2^36) : (D) 0 (T) 1 cap(triplets ordonnes fautifs=0) (I) 1 racines=[0, 0, 0, 0] (V) 1 [3 classe(s)]
+  t=12, |L|=4 (phase 3A) Lambda=[1, 2748, 2643, 3735] : relation (D) 0 ; c non couvert dans GF(2^60) : TROUVE apres 5238 tirages (316 passant les traces) c = b^57 + b^55 + b^54 + b^52 + b^51 + b^43 + b^42 + b^41 + b^39 + b^37 + b^36 + b^34 + b^32 + b^29 + b^28 + b^23 + b^22 + b^20 + b^19 + b^18 + b^16 + b^15 + b^13 + b^12 + b^11 + b^10 + b^9 + b^8 + b^6 + b^4 + b
+PASS  t=12, |L|=4 (phase 3A) : certificat explicite de non-completude en d = 5
+  s=14 d=1 (t=14, |G|=2^42) : (D) 0 (T) 1 cap(triplets ordonnes fautifs=0) (I) 1 racines=[0, 0, 0, 0] (V) 1 [3 classe(s)]
+  t=14, |L|=4 (phase 3A) Lambda=[1, 3315, 3225, 8410] : relation (D) 0 ; c non couvert dans GF(2^70) : TROUVE apres 22795 tirages (1368 passant les traces) c = b^68 + b^67 + b^63 + b^59 + b^58 + b^57 + b^56 + b^55 + b^52 + b^50 + b^47 + b^46 + b^45 + b^41 + b^39 + b^38 + b^37 + b^35 + b^34 + b^33 + b^32 + b^31 + b^30 + b^27 + b^26 + b^25 + b^21 + b^17 + b^15 + b^13 + b^12 + b^10 + b^9 + b^8 + b^7 + b^2
+PASS  t=14, |L|=4 (phase 3A) : certificat explicite de non-completude en d = 5
+ALL PASS

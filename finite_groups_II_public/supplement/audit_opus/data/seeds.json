@@ -1,0 +1,9 @@
+{
+  "description": "Graines certifiees du lemme de prolongement (D),(T),(I),(V) ; entiers = polynomes en theta, bit i = coefficient de theta^i",
+  "seeds": [
+    {"s": 14, "module": 16427, "module_poly": "X^14+X^5+X^3+X+1", "Lambda": [1, 4865, 5100, 6331, 13751], "source": "Claude phase 5B (seed_census.c)", "certifie": ["GAP", "force brute C", "PARI d=1,5,7"]},
+    {"s": 14, "module": 16427, "module_poly": "X^14+X^5+X^3+X+1", "Lambda": [1, 786, 7486, 7490, 16076], "source": "Claude phase 5B (seed_census.c)", "certifie": ["GAP", "force brute C", "PARI d=1,5,7"]},
+    {"s": 16, "module": 65581, "module_poly": "X^16+X^5+X^3+X^2+1", "Lambda": [1, 36402, 29318, 41058, 42575], "source": "session GPT", "certifie": ["GAP", "force brute C", "PARI d=1,5,7", "+ 2 scripts GPT"]}
+  ],
+  "census": {"s<=12": 0, "s=14": {"ensembles_contenant_1": 140, "classes": 2}, "s=16": {"ensembles_contenant_1": 6640, "classes": 86}}
+}

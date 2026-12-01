@@ -1,0 +1,11 @@
+    1 36402 29318 | remainder=[4345, 45734, 15502]   gcd=[1]
+    1 36402 41058 | remainder=[45092, 24551, 36750]  gcd=[1]
+    1 36402 42575 | remainder=[49626, 32784, 13209]  gcd=[1]
+    1 29318 41058 | remainder=[65371, 55830, 971]    gcd=[1]
+    1 29318 42575 | remainder=[22487, 16451, 27357]  gcd=[1]
+    1 41058 42575 | remainder=[645, 23412, 50275]    gcd=[1]
+36402 29318 41058 | remainder=[44935, 12166, 30458]  gcd=[1]
+36402 29318 42575 | remainder=[52915, 42829, 12981]  gcd=[1]
+36402 41058 42575 | remainder=[22262, 53950, 18361]  gcd=[1]
+29318 41058 42575 | remainder=[27718, 42935, 49338]  gcd=[1]
+PASS: Rabin, reciprocal dependency, trace, cubic gcds, cube classes

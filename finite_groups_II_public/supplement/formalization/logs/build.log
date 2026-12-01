@@ -1,0 +1,89 @@
+✔ [1675/1724] Built Asymp.Cap
+✔ [2112/2134] Built Asymp.Trace
+ℹ [2113/2134] Built Phase4A.Theory
+info: ././././Phase4A/Theory.lean:335:0: 'Phase4A.maximality_criterion' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././Phase4A/Theory.lean:336:0: 'Phase4A.centralizer_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././Phase4A/Theory.lean:337:0: 'Phase4A.collision_iff' depends on axioms: [propext]
+info: ././././Phase4A/Theory.lean:338:0: 'Phase4A.collision_count_by_parameter' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././Phase4A/Theory.lean:339:0: 'Phase4A.collision_count_by_square' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././Phase4A/Theory.lean:340:0: 'Phase4A.universal_cubic' depends on axioms: [propext, Classical.choice, Quot.sound]
+✔ [2114/2134] Built Asymp.GF2Poly
+✔ [2115/2134] Built Asymp.Criterion
+ℹ [2116/2134] Built Phase4A.Refined
+info: ././././Phase4A/Refined.lean:235:0: 'Phase4A.square_mem_J' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././Phase4A/Refined.lean:236:0: 'Phase4A.u_card_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././Phase4A/Refined.lean:237:0: 'Phase4A.t_card_refined' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././Phase4A/Refined.lean:238:0: 'Phase4A.centralizer_dvd' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././Phase4A/Refined.lean:239:0: 'Phase4A.refined_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././Phase4A/Refined.lean:240:0: 'Phase4A.refined_divisor_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././Phase4A/Refined.lean:241:0: 'Phase4A.odd_order_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+✔ [2117/2134] Built Asymp.CentralExt
+✔ [2118/2134] Built Asymp.ExplicitGroup
+ℹ [2119/2134] Built Phase4A.SmallBounds
+info: ././././Phase4A/SmallBounds.lean:80:0: 'Phase4A.refined_at_four' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././Phase4A/SmallBounds.lean:81:0: 'Phase4A.refined_at_five' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././Phase4A/SmallBounds.lean:82:0: 'Phase4A.refined_at_six' depends on axioms: [propext, Classical.choice, Quot.sound]
+✔ [2120/2134] Built Asymp.Extension
+✔ [2121/2134] Built Asymp.GF2Field
+ℹ [2122/2134] Built Phase4A.Witness
+info: ././././Phase4A/Witness.lean:169:0: 'Phase4A.Order256.beta_xor_left' depends on axioms: [propext]
+info: ././././Phase4A/Witness.lean:170:0: 'Phase4A.Order256.beta_xor_right' depends on axioms: [propext]
+info: ././././Phase4A/Witness.lean:171:0: 'Phase4A.Order256.exists_order256' depends on axioms: [propext, Classical.choice, Quot.sound]
+✔ [2123/2134] Built Asymp.Seeds.Seed14BData
+✔ [2124/2134] Built Asymp.Seeds.Seed16Data
+✔ [2125/2134] Built Asymp.Seeds.Seed14AData
+✔ [2126/2134] Built Phase4A
+✔ [2128/2134] Built Asymp.Seeds.Seed14B
+✔ [2129/2134] Built Asymp.Seeds.Seed14A
+✔ [2130/2134] Built Asymp.Seeds.Seed16
+✔ [2131/2134] Built Asymp.Main
+ℹ [2132/2134] Built Asymp.AxiomCheck
+info: ././././Asymp/AxiomCheck.lean:11:0: 'Asymp.CExt.instGroup' depends on axioms: [propext, Quot.sound]
+info: ././././Asymp/AxiomCheck.lean:12:0: 'Asymp.CExt.sq_eq' depends on axioms: [propext, Quot.sound]
+info: ././././Asymp/AxiomCheck.lean:13:0: 'Asymp.CExt.ι_comm' depends on axioms: [propext, Quot.sound]
+info: ././././Asymp/AxiomCheck.lean:14:0: 'Asymp.CExt.locallyMaximal_of_cap' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././Asymp/AxiomCheck.lean:15:0: 'Asymp.explicit_sq' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././Asymp/AxiomCheck.lean:16:0: 'Asymp.explicit_locallyMaximal' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././Asymp/AxiomCheck.lean:17:0: 'Asymp.exists_group_of_cap' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././Asymp/AxiomCheck.lean:18:0: 'Asymp.isCap_iff_sumFree' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././Asymp/AxiomCheck.lean:19:0: 'Asymp.isCompleteCap_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././Asymp/AxiomCheck.lean:21:0: 'Asymp.artin_schreier' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././Asymp/AxiomCheck.lean:22:0: 'Asymp.tr_map_odd' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././Asymp/AxiomCheck.lean:23:0: 'Asymp.rel_iff_inV' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././Asymp/AxiomCheck.lean:24:0: 'Asymp.sumFree_capSet_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././Asymp/AxiomCheck.lean:25:0: 'Asymp.sumFree_capSet_iff_inV' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././Asymp/AxiomCheck.lean:26:0: 'Asymp.exists_tr_zero_of_D' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././Asymp/AxiomCheck.lean:27:0: 'Asymp.exists_diag_of_D' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././Asymp/AxiomCheck.lean:28:0: 'Asymp.capSet_complete' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././Asymp/AxiomCheck.lean:29:0: 'Asymp.no_root_ext' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././Asymp/AxiomCheck.lean:30:0: 'Asymp.cover_by_three_classes' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././Asymp/AxiomCheck.lean:31:0: 'Asymp.extension_complete' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././Asymp/AxiomCheck.lean:33:0: 'Asymp.GF2.irreducible_of_trialDiv' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././Asymp/AxiomCheck.lean:34:0: 'Asymp.GF2.cubic_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././Asymp/AxiomCheck.lean:35:0: 'Asymp.GF2.SeedCert.sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././Asymp/AxiomCheck.lean:36:0: 'Asymp.Seeds.seed14A' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././Asymp/AxiomCheck.lean:37:0: 'Asymp.Seeds.seed14B' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././Asymp/AxiomCheck.lean:38:0: 'Asymp.Seeds.seed16' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././Asymp/AxiomCheck.lean:40:0: 'Asymp.lmpfs_of_seed' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././Asymp/AxiomCheck.lean:41:0: 'Asymp.exists_embed' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././Asymp/AxiomCheck.lean:42:0: 'Asymp.family_seed14A' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././Asymp/AxiomCheck.lean:43:0: 'Asymp.family_seed14B' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././Asymp/AxiomCheck.lean:44:0: 'Asymp.family_seed16' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././Asymp/AxiomCheck.lean:45:0: 'Asymp.upper_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././Asymp/AxiomCheck.lean:46:0: 'Asymp.lmpfs_cube_ratio' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././Asymp/AxiomCheck.lean:47:0: 'Asymp.lmpfs_not_quadratic' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././Asymp/AxiomCheck.lean:48:0: 'Asymp.exponent_three_optimal' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././Asymp/AxiomCheck.lean:49:0: 'Asymp.exponent_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././Asymp/AxiomCheck.lean:50:0: 'Asymp.N_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././Asymp/AxiomCheck.lean:51:0: 'Asymp.le_N' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././Asymp/AxiomCheck.lean:52:0: 'Asymp.N_family14' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././Asymp/AxiomCheck.lean:53:0: 'Asymp.N_family16' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././Asymp/AxiomCheck.lean:54:0: 'Asymp.limsup_N_ge' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././Asymp/AxiomCheck.lean:55:0: 'Asymp.limsup_N_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././Asymp/AxiomCheck.lean:56:0: 'Asymp.N_not_quadratic' depends on axioms: [propext, Classical.choice, Quot.sound]
+✔ [2133/2134] Built Asymp
+Build completed successfully.
+
+real	1m30.425s
+user	3m20.780s
+sys	0m9.258s

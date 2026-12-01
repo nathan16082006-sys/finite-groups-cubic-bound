@@ -1,0 +1,149 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,booktabs,geometry,fvextra,hyperref}
+\geometry{margin=27mm}
+\hypersetup{colorlinks=true,urlcolor=blue}
+\setlength{\emergencystretch}{2em}
+\newcommand{\F}{\mathbb F}
+\newcommand{\Tr}{\operatorname{Tr}}
+\title{\textbf{Supplement to Finite Groups II}\\\large Exact seeds, Lean certification and reproducibility}
+\author{AI-generated research under the supervision of Nathan Bellavia}
+\date{1 December 2026 --- Research Preview --- not peer reviewed}
+\begin{document}
+\maketitle
+\noindent\textbf{Status.} The independent Claude Opus audit was favourable. Three seeds are now documented, two in degree 14 and one in degree 16. The two original GPT verifiers were reproduced by the GPT-based coordination session; its additional standalone checker of all three seeds was reproduced in the preceding manuscript revision with byte-identical output. Claude's GAP, PARI/GP, C and census executions are recorded in the supplied logs, not newly executed here. Phase 6 subsequently formalised the three seeds, the infinite families and exponent optimality in Lean 4. The recorded build and replay are from the Claude Opus session, not a new local Lean run. No human specialist review is claimed.
+
+\section{What is certified}
+The target is a group of order $q^3$ with a central locally maximal product-free set of cardinality $5(q-1)$, for $q=2^{sd}$, $s\in\{14,16\}$, $d\ge1$, $\gcd(d,6)=1$. Product-free means $S\cap SS=\varnothing$, including equal factors, and local maximality is inclusion-maximality.
+
+The original seed field is $K=\F_2[\theta]/(\theta^{16}+\theta^5+\theta^3+\theta^2+1)$. Integers below $65536$ represent polynomials in $\theta$, with bit $i$ giving the coefficient of $\theta^i$; XOR is addition. The modulus integer is $65581$. The exact certificate file is:
+\VerbatimInput[fontsize=\small,frame=single]{certificate/seed.json}
+The two additional seeds use the polynomial $X^{14}+X^5+X^3+X+1$ (integer modulus $16427$), with parameter sets
+\[
+ \{1,4865,5100,6331,13751\},\qquad
+ \{1,786,7486,7490,16076\}.
+\]
+The complete machine-readable set is \nolinkurl{audit_opus/data/seeds.json}. The following is the exact replay of the coordination checker from the earlier manuscript revision:
+\VerbatimInput[fontsize=\scriptsize,breaklines=true,frame=single]{coordination/replay_20261201.log}
+The finite checks establish that the two moduli are irreducible, each list of parameters are five distinct nonzero elements including $1$, and the following four conditions hold:
+\begin{enumerate}
+\item[D.] $\sum_{\lambda\in\Lambda}1/\lambda=0$.
+\item[T.] $\Tr_K(\mu/\lambda)=1$ for every ordered pair of distinct parameters.
+\item[I.] For each unordered triple of distinct parameters, with one ordering $(a,b,c)$, the cubic
+\[P(X)=(a+b)X^3+bX^2+bX+b+c\]
+is irreducible over $K$.
+\item[V.] The set of nonzero differences $a+b$ meets the three cosets of $(K^*)^3$.
+\end{enumerate}
+The following explains why this finite certificate suffices; no experiment in the extension fields is needed.
+
+\section{Mathematical bridge to the infinite family}
+In $F=\F_{2^{sd}}$, form the graphs $Q_\lambda=\{(x,\lambda x^3):x\ne0\}$ and their union $C$. A forbidden additive triple is equivalent to $\lambda u^3+\mu(1+u)^3=\nu$ for $u\ne0,1$. Existence of a triple is symmetric in the coefficients, since the equivalent homogeneous system is $x+y+z=0$, $\lambda x^3+\mu y^3+\nu z^3=0$, with $xyz\ne0$.
+
+For repetitions, permute to $\lambda=\mu$. The left side becomes $\lambda(1+u+u^2)$. If $\nu=\lambda$, only $u=0,1$ are roots; otherwise (T) prevents a root, since the absolute trace on $K$ is unchanged in the odd-degree extension and the image of $u^2+u$ is the trace-zero subspace. The latter follows from its kernel of size two and the nonzero trace map. For distinct coefficients (I) prevents roots by the degree tower, since $3\nmid d$. Thus $C$ is a cap.
+
+For horizontal completeness, take $(x,cx^3)$ with $x\ne0$, $c\notin\Lambda$. If no diagonal pair of graph points covers it, then $\Tr_F(c/\lambda)=1$ for all five parameters. Linearity and (D) make their sum zero, contrary to odd cardinality. The trace of $1$ vanishes because the degree is even, and $c\ne\lambda$ excludes the endpoints $0,1$. Vertical points $(0,v)$, $v\ne0$, are exactly covered by $v=(\lambda+\mu)x^3$. For $Q=|K|$, the cube character of $z\in K^*$ in $F$ is
+\[z^{(Q^d-1)/3}=(z^{(Q-1)/3})^{1+Q+\dots+Q^{d-1}}.\]
+The exponent is congruent to $d$ modulo three, and so permutes the cube roots of unity. By (V) all vertical points are covered. Hence the cap is complete and contains $Q_1$.
+
+Fix a binary basis of $F$ and write $x\wedge y$ for coordinatewise multiplication. The law
+\[(x,u,z)(y,v,w)=(x+y,u+v+x\wedge y,z+w+xy^2)\]
+is associative by bilinearity of the two correction terms: $\beta(x,y)+\beta(x+y,h)=\beta(y,h)+\beta(x,y+h)$. Its identity is $(0,0,0)$ and inverse is $(x,u+x,z+x^3)$. The subgroup $A=\{0\}\times F^2$ is central; the quotient is abelian. Squares are $(0,x,x^3)$, nontrivial precisely for $x\ne0$, so the exponent is four. Comparing products with first coordinates $1$ and $y\notin\{0,1\}$ gives noncommutativity ($y^2+y\ne0$), hence class two. Set $S=\{(0,u,z):(u,z)\in C\}$. This is product-free by the cap condition. The identity cannot be added; any point of $A$ outside the set and identity is a product of two elements of $S$; any point outside $A$ has square in $S$. This proves maximality in the entire group, not only in $A$.
+
+Thus $N(5(q-1))\ge q^3$. Taking $d=6j+1$ gives $\limsup N(k)/k^3\ge1/125$. The independent Part I cubic upper bound makes the exponent sharp. Neither all-$k$ growth nor an optimal constant is established here.
+
+\section{How to reproduce the certificate}
+From the directory containing this supplement, use Python 3 (no third-party dependencies). For the original degree-16 certificate:
+\begin{Verbatim}[frame=single,fontsize=\small]
+cd certificate
+sha256sum -c SHA256SUMS
+python3 verify_seed.py
+python3 verify_algebraic.py
+\end{Verbatim}
+Do not use \texttt{python -O}: assertions are the checks. For the degree-16 seed, the first script exhausts $65536$ evaluations for each of the ten distinct triples and the reduced images for the fifteen unordered pairs with repetition, in addition to the trace and cube-class tests. Its multiplication is shift-and-XOR with reduction during the shift. The second script uses carryless multiplication followed by polynomial reduction, and polynomial Euclidean gcds. It checks $X^{2^{16}}=X$ modulo the modulus and $\gcd(X^{2^8}-X,p)=1$, then computes the ten gcds with $X^{65536}-X$ by repeated squaring modulo each cubic. A degree-three polynomial with no root is irreducible. Both verifiers implement the same mathematical reduction and share the same certificate; they are independent of the search algorithm but not independent mathematical audits.
+
+For all three seeds, use the additional checker written by the GPT-based coordination session:
+\begin{Verbatim}[frame=single,fontsize=\small]
+cd coordination
+python3 verify_seeds.py
+# Compare with seeds.log or replay_20261201.log
+\end{Verbatim}
+It verifies the modulus by repeated Frobenius squaring and binary polynomial gcds, checks all ordered traces and reciprocal dependence, computes the reduced image sets for all fifteen unordered pairs with repetition, tests their avoidance of the parameter list and exact horizontal coverage, and checks all three cube classes. This implies (I) by the cyclotomic criterion and nonvanishing endpoint evaluations for distinct coefficients. It is an additional implementation, not a second inter-model audit.
+
+\subsection{Independent audit evidence (Claude Opus)}
+The audit report, reconstructed proof, programs, and logs are preserved under \nolinkurl{audit_opus/}. In particular:
+\begin{itemize}
+\item \nolinkurl{verify_gap.g}: native finite fields, all 125 ordered triples, a polycyclic group and its square map on all nonzero quotient coordinates. See the three GAP logs.
+\item \nolinkurl{brute2d.c}: all unordered distinct cap-point pairs and all ambient vectors, by the definition without using the reduction. The counts are $3\,354\,992\,655$ for each degree-14 cap and $53\,685\,288\,975$ for the degree-16 cap. The saved logs include two intentionally failing negative controls. GAP and C point-list hashes agree as recorded in the audit.
+\item \nolinkurl{verify_pari.gp}, \nolinkurl{verify_ext.gp}, \nolinkurl{run_ext.gp}: direct finite-field checks, including $d=1,5,7$ and the expected failures at $d=2,3$.
+\item \nolinkurl{seed_census.c}: reported exhaustive five-parameter census only, with the smaller degrees excluded and 140 normalised seeds (two classes) in degree 14, 6640 (86 classes) in degree 16. Not a dependency of the theorem; not replayed here or by coordination.
+\end{itemize}
+The original audit README gives the commands and system requirements. For the main finite certificate the lightweight coordination checker is sufficient. The audit's full reproduction script is optional, resource-intensive and also runs secondary experiments; it was not invoked in this revision. The census does not exclude larger odd seed sets in lower degrees. See the corrected secondary-results dossier before interpreting the original historical report.
+
+Optional discovery replay (not necessary for validity):
+\begin{Verbatim}[frame=single,fontsize=\small]
+cc -O3 -Wall -Wextra search_seed.c -o search_seed
+./search_seed 16 200000 1234567
+\end{Verbatim}
+The original run found a witness at trial index 15596, not an exhaustive search result. This manuscript phase did not run the discovery program. The original source files, exact outputs and SHA-256 manifest are preserved. The evidence folder contains the relevant coordination logs and current replay logs; both arithmetic outputs match the coordination outputs exactly (after excluding the separate manifest verification output).
+
+\section{Finite output certificate}
+The following are the original outputs of the two exact verifiers, unchanged. The coefficient list in each remainder is ordered from degree zero upwards. The displayed gcd is monic.
+\subsection*{Exhaustive evaluations}
+\VerbatimInput[fontsize=\scriptsize,breaklines=true]{certificate/verify_seed.log}
+\subsection*{Polynomial gcds}
+\VerbatimInput[fontsize=\scriptsize]{certificate/verify_algebraic.log}
+
+\section{Theorem and evidence accounting}
+\begin{center}\small
+\begin{tabular}{@{}lll@{}}
+\toprule
+ID & Result & Dependencies / evidence\\\midrule
+II-01 & Cyclotomic criterion & Normalisation and symmetry\\
+II-02 & Reciprocal coverage & II-01, trace\\
+II-03 & Extension lemma & II-01, II-02, D/T/I/V\\
+II-04 & Three finite seeds & Python, GAP, PARI, C\\
+II-05 & Group lift & Complete cap containing $Q_1$\\
+II-06 & Infinite family & II-03, II-04, II-05\\
+II-07 & Cubic subsequence lower bound & II-06\\
+I-10 & Cubic upper bound & Part I, R10/R12\\
+II-08 & Sharp exponent & II-07, I-10\\
+II-09 & Quasi-perfect code & II-03, II-04\\
+II-10 & Restrictions of mechanism & II-01, II-04, identities\\
+\bottomrule
+\end{tabular}
+\end{center}
+Part I's elementary upper bound is $N(k)\le9k^3+2k+1$; its formal certification is documented in its own archive and reused in Phase 6. Neither the weighted refinement nor the census for small $k$ is needed for Part II. The code consequence follows because the complete cap columns span $F^2$, every syndrome is a sum of at most two columns, and the cap excludes dependencies of size at most three. Since $\binom{5(q-1)}2>q^2-1$, two distinct unordered pair sums coincide and give a four-column dependency. The code therefore has distance four and covering radius two.
+
+The initial cyclotomic ansatz and group mechanism are credited to Claude Opus 5.5; reciprocal dependence, extension, the degree-16 seed and two original checkers to GPT-6.2 Chat. The favourable independent audit, its reconstruction, GAP/PARI/C programs, degree-14 seeds and census are credited to Claude Opus. The GPT-based coordination session (not the human supervisor) executed replays, reviewed the argument and produced the additional checker. The human supervisor organised, selected and relayed the research and authorised decisions. GPT-6.2 Chat prepared the revised manuscript, supplement and replay. Claude Opus performed Phase 6 Lean formalisation, certificate generation and the recorded kernel replay. GPT-6.2 Chat integrated these materials into this public-ready revision. No human expert review or priority claim. No publication or external contact during preparation.
+
+The corrected proof of Theorem R and the qualifications to the original census and secondary findings are in \nolinkurl{secondary_results/}. The original audit is retained unchanged as historical evidence; the coordination notes and corrected secondary dossier control interpretation. None of these results is a dependency of the main construction.
+
+\section{Lean reproduction and exact scope}
+The project is in \nolinkurl{formalization/lean/}; the companion Phase4A sources are included unchanged as dependencies, not as a second article. Lean 4.19.0 and Mathlib commit \texttt{c44e0c8ee63ca166450922a373c7409c5d26b00b} are pinned in the supplied files. With Git, Elan and network access to dependencies, from the supplement directory run:
+\begin{Verbatim}[fontsize=\small,breaklines=true]
+cd formalization/lean
+MATHLIB_NO_CACHE_ON_UPDATE=1 lake update
+lake exe cache get
+lake build
+lake env lean ../tests/Statements.lean
+lake env lean ../tests/NegativeControls.lean
+\end{Verbatim}
+The build includes \nolinkurl{Asymp/AxiomCheck.lean}. Compare with \nolinkurl{formalization/logs/build.log}, \nolinkurl{statements.log} and \nolinkurl{negative_controls.log}. The recorded clean-directory reproduction took about 92 seconds after dependencies were available; timings are historical and hardware-dependent. The certificate generator is optional, not part of the trusted proof:
+\begin{Verbatim}[fontsize=\small,breaklines=true]
+# From formalization/, in a disposable copy
+python3 -I scripts/gen_certs.py lean/Asymp/Seeds
+\end{Verbatim}
+The checked data contain 60 ordered distinct-coefficient cubic certificates per seed. The kernel checks Frobenius remainders and B\'ezout identities, as well as irreducibility by trial division, inverse sums, trace conditions and cubic class representatives. No probabilistic search or native-code oracle is needed. The 43 explicit axiom checks report only subsets of the three standard axioms (propositional extensionality, classical choice and quotient soundness).
+
+The exported existence theorems certify $|G|=2^{3sd}$, $|S|=5(2^{sd}-1)$ and \texttt{LocallyMaximal S}, with $d$ coprime to six. The explicit group law, central embedding, square identity and cap lift are formalised. Exact class two, exponent four and full centre are not separately certified conclusions of the family signatures. \texttt{Asymp.N} is defined using a supremum over finite groups of universe \texttt{Type}, zero if none. The two family lower bounds, upper bound $9k^3+2k+1$, both limsup inequalities with constants $1/125$ and $9$, unbounded quadratic ratio, and exclusion of every real exponent $e<3$ are formalised. The logarithmic restatement, code parameters, census, Theorem R, and weighted upper coefficient $27/8$ are not certified by this development.
+
+The separate executable \texttt{lean4checker} v4.19.0 (commit \texttt{e11f65c651ed}; full hash in the guide) replays declarations using the Lean kernel. It is not a distinct kernel implementation. The recorded root-module replay initially failed with exit 137 (out of memory) but succeeded when run alone. The nanoda attempt did not complete. See \nolinkurl{formalization/README.md} for commands and \nolinkurl{LEAN_CORRESPONDENCE.md} in the registry for the release-specific mapping. These are historical runs; this editorial release did not rerun Lean, GAP, PARI/GP or the large census. It did replay all three Python verifiers with byte-identical output and regenerated the three Lean data files and certificate JSON byte for byte. These new checks are logged separately.
+
+\appendix
+\section{Verifier A: exhaustive evaluation (original source)}
+\VerbatimInput[fontsize=\scriptsize,breaklines=true,numbers=left,numbersep=4pt]{certificate/verify_seed.py}
+\section{Verifier B: algebraic gcds (original source)}
+\VerbatimInput[fontsize=\scriptsize,breaklines=true,numbers=left,numbersep=4pt]{certificate/verify_algebraic.py}
+\section{Verifier C: standalone reduced check (coordination source)}
+\VerbatimInput[fontsize=\scriptsize,breaklines=true,numbers=left,numbersep=4pt]{coordination/verify_seeds.py}
+\end{document}

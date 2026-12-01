@@ -1,0 +1,1 @@
+Standalone Hexagon TeX compiled twice, byte-identical to main.tex.

@@ -1,0 +1,2 @@
+t=8 : meilleur |Omega| verifie = 9 unites de (2^t-1)/3 ; rapport 27/|Omega|^3 = 0.03704 (famille GPT : 0.00800)
+t=10 : meilleur |Omega| verifie = 11 unites de (2^t-1)/3 ; rapport 27/|Omega|^3 = 0.02029 (famille GPT : 0.00800)

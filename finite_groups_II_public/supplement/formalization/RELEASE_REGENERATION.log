@@ -1,0 +1,4 @@
+seed14A OK cubic certs: 60 V pairs: [(1, 6331), (4865, 13751), (1, 4865)]
+seed14B OK cubic certs: 60 V pairs: [(1, 7486), (1, 786), (1, 16076)]
+seed16 OK cubic certs: 60 V pairs: [(36402, 42575), (1, 36402), (36402, 29318)]
+All 3 generated Lean data files and certificates.json byte-identical to supplied data.

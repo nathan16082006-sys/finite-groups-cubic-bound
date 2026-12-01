@@ -1,0 +1,1 @@
+Both exact verifier outputs match the supplied coordination logs byte for byte (excluding the separate manifest check).

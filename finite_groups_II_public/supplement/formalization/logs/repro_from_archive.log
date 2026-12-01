@@ -1,0 +1,22 @@
+Reproduction from archive in an empty directory (2026-12-01T00:24:56Z)
+archive tested: d5b8d3808a018f80e8a74b4459a9bc6a6f09b3b2962d85b3d633953c51869355 (first packaging; Lean sources, lakefile and manifest identical to the current archive — only README/docs were edited afterwards)
+steps: unzip; sha256sum -c SHA256SUMS; MATHLIB_NO_CACHE_ON_UPDATE=1 lake update; lake exe cache get; lake build
+extracted SHA256SUMS ok
+Build completed successfully.
+
+real	1m31.830s
+user	3m20.214s
+sys	0m10.129s
+
+[exited with code 0]
+--- tail of build log:
+info: mathlib: running post-update hooks
+Completed successfully!
+info: ././././Asymp/AxiomCheck.lean:56:0: 'Asymp.N_not_quadratic' depends on axioms: [propext, Classical.choice, Quot.sound]
+✔ [2133/2134] Built Asymp
+Build completed successfully.
+
+real	1m31.830s
+user	3m20.214s
+sys	0m10.129s
+--- axiom lines in reproduced build: 1 shown (tail only); full list identical to logs/build.log

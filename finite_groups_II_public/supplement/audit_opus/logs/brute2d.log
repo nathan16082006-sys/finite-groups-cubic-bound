@@ -1,0 +1,42 @@
+== controle positif t=5 (phase 3A)
+element primitif g = 2 ; 2^5 - 1 puissances distinctes : le quotient est un corps
+PASS points distincts : 93
+PASS paires non ordonnees enumerees : 4278 (attendu C(|C|,2) = 4278)
+PASS cap : 0 point(s) de C somme de deux points distincts de C
+PASS complet : 0 vecteur(s) non nul(s) hors de C non couvert(s)
+ALL PASS (cap complet verifie par la definition)
+== controle negatif t=5 : Lambda u {19}, 19 = 11*15/(11+15) (obstruction L=3)
+element primitif g = 2 ; 2^5 - 1 puissances distinctes : le quotient est un corps
+PASS points distincts : 124
+PASS paires non ordonnees enumerees : 7626 (attendu C(|C|,2) = 7626)
+FAIL cap : 124 point(s) de C somme de deux points distincts de C
+PASS complet : 0 vecteur(s) non nul(s) hors de C non couvert(s)
+FAILURES
+== controle negatif t=16 : temoin GPT prive de 42575
+element primitif g = 2 ; 2^16 - 1 puissances distinctes : le quotient est un corps
+PASS points distincts : 262140
+PASS paires non ordonnees enumerees : 34358558730 (attendu C(|C|,2) = 34358558730)
+PASS cap : 0 point(s) de C somme de deux points distincts de C
+FAIL complet : 349520 vecteur(s) non nul(s) hors de C non couvert(s)
+FAILURES
+== temoin GPT t=16
+element primitif g = 2 ; 2^16 - 1 puissances distinctes : le quotient est un corps
+PASS points distincts : 327675
+PASS paires non ordonnees enumerees : 53685288975 (attendu C(|C|,2) = 53685288975)
+PASS cap : 0 point(s) de C somme de deux points distincts de C
+PASS complet : 0 vecteur(s) non nul(s) hors de C non couvert(s)
+ALL PASS (cap complet verifie par la definition)
+== graine A t=14
+element primitif g = 2 ; 2^14 - 1 puissances distinctes : le quotient est un corps
+PASS points distincts : 81915
+PASS paires non ordonnees enumerees : 3354992655 (attendu C(|C|,2) = 3354992655)
+PASS cap : 0 point(s) de C somme de deux points distincts de C
+PASS complet : 0 vecteur(s) non nul(s) hors de C non couvert(s)
+ALL PASS (cap complet verifie par la definition)
+== graine B t=14
+element primitif g = 2 ; 2^14 - 1 puissances distinctes : le quotient est un corps
+PASS points distincts : 81915
+PASS paires non ordonnees enumerees : 3354992655 (attendu C(|C|,2) = 3354992655)
+PASS cap : 0 point(s) de C somme de deux points distincts de C
+PASS complet : 0 vecteur(s) non nul(s) hors de C non couvert(s)
+ALL PASS (cap complet verifie par la definition)

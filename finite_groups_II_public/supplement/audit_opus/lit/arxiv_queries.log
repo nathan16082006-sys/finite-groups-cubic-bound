@@ -1,0 +1,87 @@
+=== all:%22product-free%22+AND+all:maximal
+2025-05-21 2505.15597v1 Trial and Return Option Strategy in Omnichannel Retailing
+2024-01-27 2401.15456v6 Product Mixing in Compact Lie Groups
+2023-02-17 2302.08886v2 Semidefinite approximations for bicliques and biindependent pairs
+2016-10-14 1610.04604v7 Outer-Product-Free Sets for Polynomial Optimization and Oracle-Based Cuts
+2016-09-30 1609.09662v1 Groups whose locally maximal product-free sets are complete
+2015-12-16 1512.05117v2 A note on filled groups
+2015-06-08 1506.02430v1 On a conjecture of Street and Whitehead on locally maximal product-free sets
+2015-03-23 1503.06509v2 Locally Maximal Product-free Sets of Size 3
+2012-01-05 1201.1317v1 On sets of integers which are both sum-free and product-free
+2011-11-11 1111.2634v2 The maximal density of product-free sets in Z/nZ
+=== all:%22sum-free%22+AND+all:%22locally+maximal%22
+=== all:%22complete+cap%22+AND+all:binary
+2008-11-09 0811.1322v2 1-Saturating Sets, Caps and Round Sets in Binary Spaces
+=== all:%22complete+caps%22+AND+all:BCH
+=== all:%22quasi-perfect%22+AND+all:BCH
+2026-11-26 2611.35654v1 The covering radii of a class of antiprimitive BCH codes
+=== all:%22covering+radius%22+AND+all:%22complete+cap%22
+=== all:%22complete+caps%22+AND+all:%22PG%22+AND+all:2
+2021-06-07 2106.03402v1 On near-MDS codes and caps
+2021-05-31 2105.14939v1 Small complete caps in ${\rm PG}(4n + 1, q)$
+2017-06-06 1706.01941v1 Upper bounds on the smallest size of a complete cap in $\mathrm{PG}(N,q)$, $N\ge3$, under a certain probabilistic conjecture
+2016-10-30 1610.09656v1 Tables, bounds and graphics of the smallest known sizes of complete caps in the spaces $\mathrm{PG}(3,q)$ and $\mathrm{PG}(4,q)$
+2015-12-23 1512.07467v1 Maximum scattered linear sets and complete caps in Galois spaces
+2014-06-03 1406.5060v1 A probabilistic construction of small complete caps in projective spaces
+2009-01-04 0901.0367v1 New inductive constructions of complete caps in $PG(N,q)$, $q$ even
+2008-11-09 0811.1322v2 1-Saturating Sets, Caps and Round Sets in Binary Spaces
+=== ti:caps+AND+abs:binary
+2026-11-23 2611.30110v1 A Constructive Lower Bound for the Growth Constant of Ternary Cap Sets
+2026-10-12 2610.17280v1 Discovery of 51 pulsars in a reanalysis of the Green Bank North Celestial Cap Survey and a revised pulsar census
+2026-09-10 2609.11553v1 CAP: Continuously Adaptive Perception-Blind Humanoid Locomotion via Learned Denoising
+2026-04-04 2604.03734v2 Caps and LCD Codes with Large Dimensions
+2026-02-24 2602.21182v2 Circumventing the CAP Theorem with Open Æthernet
+2025-10-25 2510.22395v1 Confabulations from ACL Publications (CAP): A Dataset for Scientific Hallucination Detection
+2024-09-13 2409.09188v1 FiAt-Net: Detecting Fibroatheroma Plaque Cap in 3D Intravascular OCT Images
+2023-12-12 2312.07471v2 The Green Bank North Celestial Cap Survey IX: Timing Follow-up for 128 Pulsars
+2023-07-14 2307.07290v4 Projecting onto a Capped Rotated Second-Order Cone
+2023-05-23 2305.13624v1 The Green Bank North Celestial Cap Survey. VIII. 21 New Pulsar Timing Solutions
+2021-02-20 2102.10214v2 The Green Bank Northern Celestial Cap Pulsar Survey. VI. Timing and Discovery of PSR J1759+5036: A Double Neutron Star Binary Puls
+2019-03-08 1903.03543v1 The Green Bank North Celestial Cap Pulsar Survey. IV: Four New Timing Solutions
+2018-05-13 1805.04951v1 The Green Bank North Celestial Cap Pulsar Survey III: 45 New Pulsar Timing Solutions
+2018-03-09 1803.03587v1 The Green Bank Northern Celestial Cap Pulsar Survey II: The Discovery and Timing of Ten Pulsars
+2016-07-18 1607.05089v4 Absolute kinematics of radio-source components in the complete S5 polar cap sample. IV. Proper motions of the radio cores over a d
+2011-09-29 1109.6650v1 Dielectric capping effects on binary and ternary topological insulator surface states
+2009-05-07 0905.1059v3 New quantum caps in PG(4,4)
+2006-07-12 astro-ph/0607266v1 First science with SALT: peering at the accreting polar caps of the eclipsing polar SDSS J015543.40+002807.2
+2002-12-09 astro-ph/0212213v1 The Evolution Of LMC X-4 Flares: Evidence For Super-Eddington Radiation Oozing Through Inhomogeneous Polar Cap Accretion Flows ?
+1999-12-01 astro-ph/9912024v1 The Compact Central Object in Cas A: A Neutron Star with Hot Polar Caps or a Black Hole?
+=== all:%22saturating+sets%22+AND+all:binary
+2026-09-20 2609.25115v1 Subspace coverings and generalized covering radii of generalized Zetterberg codes
+2026-09-13 2609.16078v2 Further results on binary linear covering codes and saturating sets in projective spaces
+2024-02-06 2402.04155v3 Quotients of Leavitt path algebras over commutative rings by graded ideals
+2008-11-09 0811.1322v2 1-Saturating Sets, Caps and Round Sets in Binary Spaces
+=== all:%22APN%22+AND+all:%22Sidon%22
+2026-11-13 2611.18907v1 The Walsh spectrum of the Dobbertin APN function
+2026-09-23 2609.27731v1 A new upper bound for Sidon sets in $\mathbb{F}_2^{4k+3}$
+2025-09-02 2509.02280v3 On lower bounds for the distances between APN functions
+2025-01-19 2501.11184v1 On generalizing cryptographic results to Sidon sets in $\mathbb{F}_2^n$
+2024-11-19 2411.12911v3 On large Sidon sets
+2024-07-16 2407.11783v1 Uniform exclude distributions of Sidon sets
+2022-12-12 2212.05887v2 Thin Sidon sets and the nonlinearity of vectorial Boolean functions
+=== all:%22product-free%22+AND+all:%22square+roots%22
+=== au:Anabanti
+2016-11-20 1611.06546v1 A characterisation of elementary abelian 3-groups
+2016-09-30 1609.09662v1 Groups whose locally maximal product-free sets are complete
+2015-12-16 1512.05117v2 A note on filled groups
+2015-06-08 1506.02430v1 On a conjecture of Street and Whitehead on locally maximal product-free sets
+2015-03-23 1503.06509v2 Locally Maximal Product-free Sets of Size 3
+=== all:%22maximal+sum-free%22+AND+all:groups
+2025-09-23 2509.19248v2 Infinitely many groups exhibiting intermediate growth in maximal sum-free sets
+2025-06-20 2506.17401v2 Notes on sum-free sets in abelian groups
+2021-08-10 2108.04615v2 On maximal sum-free sets in abelian groups
+2018-11-14 1811.05811v1 Groups with few maximal sum-free sets
+2016-11-27 1611.08852v1 A characterization of elementary abelian 2-groups
+2016-11-20 1611.06546v1 A characterisation of elementary abelian 3-groups
+2015-02-26 1502.07605v2 Sharp bound on the number of maximal sum-free subsets of integers
+2008-11-09 0811.1322v2 1-Saturating Sets, Caps and Round Sets in Binary Spaces
+=== all:%22Suzuki+2-groups%22
+2026-10-10 2610.14689v1 Sylow $2$-Subgroups of Finite Groups with a Single Conjugacy Class of Involutions
+2025-04-16 2504.11804v1 Advanced MST3 Encryption scheme based on generalized Suzuki 2-groups
+2024-01-08 2401.04028v2 Blocks whose defect groups are Suzuki $2$-groups
+2023-12-27 2312.16416v2 A proof of {Gross}' conjecture on $2$-automorphic $2$-groups
+2020-11-25 2011.13016v3 Finite $2$-groups with exactly three automorphism orbits
+2016-09-30 1609.09836v4 Optimal line packings from nonabelian groups
+2012-06-19 1206.4334v2 Bounding group orders by large character degrees: A question of Snyder
+2010-07-09 1007.1639v1 Fusion systems on small p-groups
+2008-10-07 0810.1176v1 A group with three real irreducible characters: answering a question of Moreto and Navarro

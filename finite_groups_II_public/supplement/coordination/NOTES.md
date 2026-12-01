@@ -1,0 +1,11 @@
+# Phase 5B — coordination remarks
+
+The main proof and both new degree-14 seeds pass a standalone direct reduced cap checker (verify_seeds.py), using polynomial arithmetic over F2, all unordered pairs with repetition, exact diagonal coverage and three cubic classes. All three seeds have 1 in Lambda. This does not reproduce the exhaustive degree-14/16 seed census, GAP group collector, PARI checks or 53.7 billion pair brute-force run; those are documented by Claude's audit.
+
+Two qualifications for NOUVEAUX_RESULTATS.md:
+
+1. Proposition M directly excludes five-element seeds in degrees 6,8,10,12 (and <=4 by the available trace candidates). The phrase '14 is the smallest degree where the mechanism works' needs the qualifier 'with five coefficients', unless larger odd circuits in degrees below 14 are excluded separately. The reciprocal dependence/cap argument shows that the inverses form a binary circuit and that |Lambda| is odd >=5, not that every such circuit has exactly five elements. The trace matrix has rank L-1, giving L<=s+1; this alone does not exclude larger odd L in lower degrees. The lower bound construction and optimality of five within the mechanism do not depend on the missing exclusion.
+
+2. Theorem R: in the Weil bound for the sum over FINITE nonpoles of h(X), an additional term of magnitude <=1 must be allowed if infinity is regular. Indeed the count of points of the smooth Artin-Schreier curve above the base projective line yields a character sum over all regular projective points; if infinity is not a pole, its contribution is omitted in the finite sum. For h != 0 with r simple poles, the bound is <=(2r-2)*sqrt(q)+1 for the finite sum. The stated threshold sqrt(q)>=4(L²+1) still makes q-3L² > 2L² sqrt(q)+1, so the proof and conclusion hold with that correction. Grouping by w in the proof is essential: distinct pairs can share a pole, so only the total rational part vanishes, not necessarily every individual term. The theorem is limited to the defined trace-linear certificates; it does not prove global optimality of 1/125. An independent audit of this optional secondary theorem is recommended before inclusion.
+
+The main theorem for degree 14 or 16 and d coprime to six is unaffected by both points. Keep it separate from the new conjectures about all even degrees and non-prolongement without D.

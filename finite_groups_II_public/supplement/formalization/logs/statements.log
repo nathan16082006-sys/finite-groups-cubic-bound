@@ -1,0 +1,103 @@
+@Asymp.CExt.locallyMaximal_of_cap : ∀ {V : Type u_1} {A : Type u_2} [inst : AddCommGroup V] [inst_1 : AddCommGroup A]
+  {β : V →+ V →+ A} [inst_2 : DecidableEq V] [inst_3 : DecidableEq A],
+  (∀ (v : V), v + v = 0) →
+    (∀ (a : A), a + a = 0) →
+      ∀ {C : Finset A},
+        C.Nonempty →
+          Asymp.SumFree C →
+            Asymp.Covers C → (∀ (x : V), x ≠ 0 → (β x) x ∈ C) → Phase4A.LocallyMaximal (Asymp.CExt.lift C)
+@Asymp.explicit_mul : ∀ {F : Type u_1} [inst : Field F] [inst_1 : Algebra (ZMod 2) F] {ι : Type u_2}
+  [inst_2 : Fintype ι] (b : Basis ι (ZMod 2) F) [inst_3 : CharP F 2] (g h : Asymp.ExplicitGroup b),
+  g * h = { x := g.x + h.x, a := (g.a.1 + h.a.1 + Asymp.andB b g.x h.x, g.a.2 + h.a.2 + g.x * h.x ^ 2) }
+@Asymp.explicit_sq : ∀ {F : Type u_1} [inst : Field F] [inst_1 : Algebra (ZMod 2) F] {ι : Type u_2} [inst_2 : Fintype ι]
+  (b : Basis ι (ZMod 2) F) [inst_3 : CharP F 2] (g : Asymp.ExplicitGroup b),
+  g * g = Asymp.CExt.ι (Asymp.betaE b) (g.x, g.x ^ 3)
+@Asymp.explicit_locallyMaximal : ∀ {F : Type u_1} [inst : Field F] [inst_1 : Algebra (ZMod 2) F] {ι : Type u_2}
+  [inst_2 : Fintype ι] (b : Basis ι (ZMod 2) F) [inst_3 : CharP F 2] [inst_4 : DecidableEq F] [inst_5 : Fintype F]
+  {C : Finset (F × F)},
+  Asymp.SumFree C →
+    Asymp.Covers C →
+      (∀ (x : F), x ≠ 0 → (x, x ^ 3) ∈ C) →
+        Phase4A.LocallyMaximal (Asymp.CExt.lift C) ∧
+          (Asymp.CExt.lift C).card = C.card ∧ Fintype.card (Asymp.ExplicitGroup b) = Fintype.card F ^ 3
+@Asymp.artin_schreier : ∀ {F : Type u_1} [inst : Field F] [inst_1 : CharP F 2] [inst_2 : Fintype F]
+  [inst_3 : DecidableEq F] {n : ℕ}, Fintype.card F = 2 ^ n → 0 < n → ∀ {b : F}, Asymp.tr n b = 0 → ∃ a, a ^ 2 + a = b
+@Asymp.tr_map_odd : ∀ {R : Type u_1} [inst : CommRing R] [inst_1 : CharP R 2] {S : Type u_2} [inst_2 : CommRing S]
+  [inst_3 : CharP S 2] (φ : R →+* S) {s d : ℕ},
+  Odd d → ∀ {z : R}, z ^ 2 ^ s = z → Asymp.tr (s * d) (φ z) = φ (Asymp.tr s z)
+@Asymp.sumFree_capSet_iff_inV : ∀ {F : Type u_1} [inst : Field F] [inst_1 : CharP F 2] [inst_2 : Fintype F]
+  [inst_3 : DecidableEq F] (Λ : Finset F), Asymp.SumFree (Asymp.capSet Λ) ↔ ∀ l ∈ Λ, ∀ m ∈ Λ, ∀ n ∈ Λ, ¬Asymp.InV l m n
+@Asymp.exists_diag_of_D : ∀ {F : Type u_1} [inst : Field F] [inst_1 : CharP F 2] [inst_2 : Fintype F]
+  [inst_3 : DecidableEq F] {n : ℕ},
+  Fintype.card F = 2 ^ n →
+    Even n →
+      0 < n → ∀ {Λ : Finset F}, 0 ∉ Λ → Odd Λ.card → ∑ l ∈ Λ, l⁻¹ = 0 → ∀ {c : F}, c ∉ Λ → ∃ l ∈ Λ, Asymp.InV l l c
+@Asymp.capSet_complete : ∀ {F : Type u_1} [inst : Field F] [inst_1 : CharP F 2] [inst_2 : Fintype F]
+  [inst_3 : DecidableEq F] {n : ℕ},
+  Fintype.card F = 2 ^ n →
+    Even n →
+      0 < n →
+        ∀ {Λ : Finset F},
+          0 ∉ Λ →
+            (∀ l ∈ Λ, ∀ v ∈ Λ, l ≠ v → Asymp.tr n (v / l) = 1) →
+              (∀ l ∈ Λ, ∀ m ∈ Λ, ∀ v ∈ Λ, l ≠ m → m ≠ v → l ≠ v → ∀ (a : F), l * a ^ 3 + m * (1 + a) ^ 3 ≠ v) →
+                Odd Λ.card →
+                  ∑ l ∈ Λ, l⁻¹ = 0 →
+                    (∀ (w : F), w ≠ 0 → ∃ l ∈ Λ, ∃ m ∈ Λ, l ≠ m ∧ ∃ x, x ≠ 0 ∧ w = (l + m) * x ^ 3) →
+                      Asymp.SumFree (Asymp.capSet Λ) ∧ Asymp.Covers (Asymp.capSet Λ)
+@Asymp.no_root_ext : ∀ {K : Type u_1} {F : Type u_2} [inst : Field K] [inst_1 : Field F] [inst_2 : Fintype K]
+  [inst_3 : Fintype F] [inst_4 : Algebra K F] {d : ℕ},
+  Fintype.card F = Fintype.card K ^ d →
+    ¬2 ∣ d →
+      ¬3 ∣ d →
+        ∀ {P : Polynomial K},
+          P ≠ 0 → P.natDegree ≤ 3 → (∀ (b : K), Polynomial.eval b P ≠ 0) → ∀ (a : F), (Polynomial.aeval a) P ≠ 0
+Asymp.Seed : (K : Type u_1) →
+  [inst : Field K] → [inst_1 : Fintype K] → [inst_2 : DecidableEq K] → [inst : CharP K 2] → ℕ → Finset K → Prop
+@Asymp.extension_complete : ∀ {K : Type u_1} {F : Type u_2} [inst : Field K] [inst_1 : Fintype K]
+  [inst_2 : DecidableEq K] [inst_3 : CharP K 2] [inst_4 : Field F] [inst_5 : Fintype F] [inst_6 : DecidableEq F]
+  [inst_7 : CharP F 2] (φ : K →+* F) {s d : ℕ} {Λ : Finset K},
+  Asymp.Seed K s Λ →
+    Fintype.card F = 2 ^ (s * d) →
+      d.Coprime 6 →
+        Asymp.SumFree (Asymp.capSet (Finset.image (⇑φ) Λ)) ∧ Asymp.Covers (Asymp.capSet (Finset.image (⇑φ) Λ))
+@Asymp.GF2.irreducible_of_trialDiv : ∀ {P s : ℕ},
+  P.testBit s = true → P < 2 ^ (s + 1) → 0 < s → Asymp.GF2.trialDiv P s = true → Irreducible (Asymp.GF2.enc P)
+@Asymp.GF2.cubic_sound : ∀ {s P : ℕ},
+  P.testBit s = true →
+    P < 2 ^ (s + 1) →
+      0 < s →
+        ∀ [inst : Fact (Irreducible (Asymp.GF2.enc P))] {k : Asymp.GF2.CubicCert},
+          Asymp.GF2.CubicCert.check s P k = true →
+            ∀ (a : AdjoinRoot (Asymp.GF2.enc P)),
+              Asymp.GF2.elt P k.l * a ^ 3 + Asymp.GF2.elt P k.m * (1 + a) ^ 3 ≠ Asymp.GF2.elt P k.v
+Asymp.GF2.SeedCert.sound : ∀ (c : Asymp.GF2.SeedCert) [inst : Fact (Irreducible (Asymp.GF2.enc c.P))],
+  c.checkModulus = true →
+    c.checkD = true →
+      c.checkT = true → c.checkI = true → c.checkV = true → Asymp.Seed (AdjoinRoot (Asymp.GF2.enc c.P)) c.s c.Λ
+Asymp.Seeds.seed14A : Asymp.Seed (AdjoinRoot (Asymp.GF2.enc Asymp.Seeds.seed14ACert.P)) Asymp.Seeds.seed14ACert.s
+  Asymp.Seeds.seed14ACert.Λ
+Asymp.Seeds.seed14B : Asymp.Seed (AdjoinRoot (Asymp.GF2.enc Asymp.Seeds.seed14BCert.P)) Asymp.Seeds.seed14BCert.s
+  Asymp.Seeds.seed14BCert.Λ
+Asymp.Seeds.seed16 : Asymp.Seed (AdjoinRoot (Asymp.GF2.enc Asymp.Seeds.seed16Cert.P)) Asymp.Seeds.seed16Cert.s
+  Asymp.Seeds.seed16Cert.Λ
+Asymp.family_seed14A : ∀ (d : ℕ),
+  d.Coprime 6 → ∃ G x x_1 S, Fintype.card G = 2 ^ (42 * d) ∧ S.card = 5 * (2 ^ (14 * d) - 1) ∧ Phase4A.LocallyMaximal S
+Asymp.family_seed14B : ∀ (d : ℕ),
+  d.Coprime 6 → ∃ G x x_1 S, Fintype.card G = 2 ^ (42 * d) ∧ S.card = 5 * (2 ^ (14 * d) - 1) ∧ Phase4A.LocallyMaximal S
+Asymp.family_seed16 : ∀ (d : ℕ),
+  d.Coprime 6 → ∃ G x x_1 S, Fintype.card G = 2 ^ (48 * d) ∧ S.card = 5 * (2 ^ (16 * d) - 1) ∧ Phase4A.LocallyMaximal S
+Asymp.lmpfs_cube_ratio : ∀ (M : ℕ),
+  ∃ k ≥ M, ∃ G x x_1 S, S.card = k ∧ Phase4A.LocallyMaximal S ∧ k ^ 3 < 125 * Fintype.card G
+Asymp.exponent_three : (∀ (G : Type) [inst : Group G] [inst_1 : Fintype G] (S : Finset G),
+    Phase4A.LocallyMaximal S → ↑(Fintype.card G) ≤ 12 * ↑S.card ^ 3) ∧
+  ∀ e < 3,
+    ¬∃ C,
+        ∀ (G : Type) [inst : Group G] [inst_1 : Fintype G] (S : Finset G),
+          Phase4A.LocallyMaximal S → ↑(Fintype.card G) ≤ C * ↑S.card ^ e
+Asymp.N : ℕ → ℕ
+Asymp.N_family14 : ∀ (d : ℕ), d.Coprime 6 → 2 ^ (42 * d) ≤ Asymp.N (5 * (2 ^ (14 * d) - 1))
+Asymp.N_family16 : ∀ (d : ℕ), d.Coprime 6 → 2 ^ (48 * d) ≤ Asymp.N (5 * (2 ^ (16 * d) - 1))
+Asymp.limsup_N_ge : 1 / 125 ≤ Filter.limsup (fun k => ↑(Asymp.N k) / ↑k ^ 3) Filter.atTop
+Asymp.limsup_N_le : Filter.limsup (fun k => ↑(Asymp.N k) / ↑k ^ 3) Filter.atTop ≤ 9
+Asymp.N_not_quadratic : ¬BddAbove (Set.range fun k => ↑(Asymp.N k) / ↑k ^ 2)

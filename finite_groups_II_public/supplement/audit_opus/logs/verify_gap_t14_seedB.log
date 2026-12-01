@@ -1,0 +1,38 @@
+parametres : t = 14, module = 16427, Lambda = [ 1, 786, 7486, 7490, 16076 ]
+PASS  module irreductible sur GF(2) (Factors)
+PASS  module irreductible sur GF(2) (IsIrreducibleRingElement)
+PASS  module scinde dans GF(2^t) en t racines distinctes
+PASS  (1,theta,...,theta^(t-1)) est une base
+PASS  decodage bijectif (table des 2^t-1 elements)
+PASS  Enc/Dec reciproques sur un echantillon
+PASS  Lambda : 5 elements non nuls distincts contenant 1
+inverses (codage entier) : [ 1, 13621, 7666, 2035, 12085 ]
+PASS  (D) somme des inverses = 0
+PASS  inverses : seule la somme totale s'annule (circuit)
+matrice Tr(mu/lambda) : [ [ 0, 1, 1, 1, 1 ], [ 1, 0, 1, 1, 1 ], [ 1, 1, 0, 1, 1 ], [ 1, 1, 1, 0, 1 ], [ 1, 1, 1, 1, 0 ] ]
+PASS  (T) Tr(mu/lambda)=1 pour lambda<>mu, 0 sur la diagonale
+PASS  Tr(1) = 0 dans GF(2^t)
+PASS  cap : aucune solution a hors {0,1} pour les 125 triplets ordonnes
+PASS  (I) les 10 cubiques P (et leurs 6 permutations, 60 polynomes) sont irreductibles
+caractere cubique des differences (codage entier) : [ [ [ 1, 786 ], 8648 ], [ [ 1, 7486 ], 1 ], [ [ 1, 7490 ], 1 ], [ [ 1, 16076 ], 8649 ], [ [ 786, 7486 ], 1 ], [ [ 786, 7490 ], 8648 ], [ [ 786, 16076 ], 1 ], [ [ 7486, 7490 ], 8649 ], [ [ 7486, 16076 ], 1 ], [ [ 7490, 16076 ], 1 ] ]
+PASS  (V) les differences rencontrent les 3 classes de cubes
+PASS  cap (forme ensembliste) : Lambda disjoint de C(Lambda)
+PASS  completude horizontale : Lambda u C(Lambda) = F
+PASS  lemme de couverture : les seules orbites diagonales couvrent F \ Lambda
+nombre de valeurs c couvertes (toutes paires / diagonales) : 16379 / 16379
+PASS  completude verticale : {(lambda+mu)x^3} = F*
+PASS  cap : 5(2^t-1) points distincts
+liste des points ecrite dans ../data/cap_points_gap_t14_786.txt
+PASS  presentation polycyclique confluente (coherente)
+PASS  |G| = 2^(3t)
+PASS  classe de nilpotence = 2
+PASS  centre Z(G) = A = <f_1..f_2t>, d'ordre 2^(2t)
+PASS  A elementaire abelien
+PASS  G/A elementaire abelien d'ordre 2^t
+PASS  G non abelien ; |[G,G]| = 2^t
+PASS  sous-groupe de Frattini = A
+PASS  g^2 = (0,x,x^3) pour les 2^t-1 classes hors de A (collecteur GAP)
+PASS  g^2 dans S pour tout g hors de A (maximalite cote G\A)
+PASS  exposant 4 : carres dans A elementaire, element d'ordre 4 present
+temps total : 1 s
+ALL PASS
